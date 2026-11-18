@@ -8,6 +8,8 @@ import { MaintenancePage } from '@/pages/maintenance'
 import { FuelPage } from '@/pages/fuel'
 import { TripsPage } from '@/pages/trips'
 import { SettingsPage } from '@/pages/settings'
+import { AuthLayout } from '@/app/layouts/auth-layout'
+import { LoginPage } from '@/pages/login'
 
 export const router = createBrowserRouter([
   {
@@ -25,6 +27,16 @@ export const router = createBrowserRouter([
       { path: 'trips', element: <TripsPage /> },
       { path: 'settings', element: <SettingsPage /> },
       { path: '*', element: <NotFoundPage /> },
+    ],
+  },
+  {
+    path: '/auth',
+    element: <AuthLayout />,
+    children: [
+      {
+        path: 'login',
+        element: <LoginPage />,
+      },
     ],
   },
 ])

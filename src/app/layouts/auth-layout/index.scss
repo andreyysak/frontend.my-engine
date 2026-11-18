@@ -1,0 +1,45 @@
+@keyframes auth-layout-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+
+.auth-layout {
+  @include center;
+  height: 100%;
+
+  &::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 50% at 50% 0%, color('accent-soft'), transparent 70%),
+      radial-gradient(45% 40% at 100% 100%, color('indigo-soft'), transparent 70%),
+      radial-gradient(40% 35% at 0% 100%, color('cyan-soft'), transparent 70%);
+  }
+
+  &__content {
+    width: 100%;
+    max-width: 420px;
+    max-height: 100%;
+    padding: space('10') space('8');
+    overflow-y: auto;
+    background: color('bg-secondary');
+    border: 1px solid color('divider');
+    border-radius: radius('xl');
+    box-shadow: shadow('lg');
+    animation: auth-layout-rise 0.35s ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+
+    @include down('sm') {
+      padding: space('8') space('5');
+      border-radius: radius('lg');
+    }
+  }
+}
