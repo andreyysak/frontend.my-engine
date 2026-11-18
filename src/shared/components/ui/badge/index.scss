@@ -1,0 +1,61 @@
+@use 'sass:list';
+
+$badge-variants: (
+  'success': (
+    'success',
+    'success-soft',
+  ),
+  'warning': (
+    'warning',
+    'warning-soft',
+  ),
+  'danger': (
+    'danger',
+    'danger-soft',
+  ),
+  'accent': (
+    'accent-text',
+    'accent-soft',
+  ),
+  'neutral': (
+    'text-hint',
+    'ripple',
+  ),
+);
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: space('1');
+  flex-shrink: 0;
+  font-weight: fw('medium');
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: radius('full');
+
+  &--sm {
+    height: 20px;
+    padding: 0 space('2');
+    font-size: 11px;
+  }
+
+  &--md {
+    height: 24px;
+    padding: 0 space('3');
+    font-size: fs('xs');
+  }
+
+  &__dot {
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+    border-radius: radius('full');
+  }
+
+  @each $name, $tokens in $badge-variants {
+    &--#{$name} {
+      color: color(list.nth($tokens, 1));
+      background: color(list.nth($tokens, 2));
+    }
+  }
+}

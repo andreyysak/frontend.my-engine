@@ -128,3 +128,133 @@ export const CoinsIcon = () => (
     </g>
   </svg>
 )
+
+const stroke = {
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+  strokeWidth: 2,
+} as const
+
+export const PlusIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+    <path {...stroke} d="M12 5v14M5 12h14" />
+  </svg>
+)
+
+export const CloseIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+    <path {...stroke} d="M6 6l12 12M18 6L6 18" />
+  </svg>
+)
+
+export const CheckIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+    <path {...stroke} strokeWidth={2.5} d="M5 12.5l4.5 4.5L19 7.5" />
+  </svg>
+)
+
+export const ChevronDownIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+    <path {...stroke} d="M6 9l6 6l6-6" />
+  </svg>
+)
+
+export const ChevronRightIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+    <path {...stroke} d="M9 6l6 6l-6 6" />
+  </svg>
+)
+
+export const CalendarIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+    <g {...stroke}>
+      <rect x="4" y="5" width="16" height="15" rx="3" />
+      <path d="M8 3v4M16 3v4M4 10h16" />
+    </g>
+  </svg>
+)
+
+export const MoreIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+    <g fill="currentColor">
+      <circle cx="5" cy="12" r="1.8" />
+      <circle cx="12" cy="12" r="1.8" />
+      <circle cx="19" cy="12" r="1.8" />
+    </g>
+  </svg>
+)
+
+export const EditIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+    <path {...stroke} d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16zM13.5 6.5l4 4" />
+  </svg>
+)
+
+export const TrashIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+    <path
+      {...stroke}
+      d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"
+    />
+  </svg>
+)
+
+export const InfoIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+    <g {...stroke}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v5M12 8h.01" />
+    </g>
+  </svg>
+)
+
+export const AlertIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+    <path {...stroke} d="M12 4L2.5 20h19zM12 10v4.5M12 17.5h.01" />
+  </svg>
+)
+
+export const CheckCircleIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+    <g {...stroke}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8 12.5l3 3l5-6" />
+    </g>
+  </svg>
+)
+
+export const CarIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+    <g {...stroke}>
+      <path d="M5 16V12l2-5a2 2 0 0 1 1.9-1.3h6.2A2 2 0 0 1 17 7l2 5v4M3 16h18" />
+      <circle cx="7.5" cy="16.5" r="1.5" />
+      <circle cx="16.5" cy="16.5" r="1.5" />
+    </g>
+  </svg>
+)
+
+export const UserIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+    <g {...stroke}>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 20a8 8 0 0 1 16 0" />
+    </g>
+  </svg>
+)
+
+export const BellIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+    <path {...stroke} d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4" />
+  </svg>
+)
+
+export const GlobeIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+    <g {...stroke}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+    </g>
+  </svg>
+)

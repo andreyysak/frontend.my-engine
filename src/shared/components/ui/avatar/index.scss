@@ -1,0 +1,58 @@
+$avatar-colors: ('blue', 'green', 'orange', 'cyan', 'red', 'gray', 'purple', 'indigo');
+
+.avatar {
+  @include center;
+  flex-shrink: 0;
+  overflow: hidden;
+  font-weight: fw('semibold');
+  color: color('text-on-accent');
+  background: color('bg-elevated');
+  border-radius: radius('full');
+  user-select: none;
+
+  &--sm {
+    width: 28px;
+    height: 28px;
+    font-size: 11px;
+  }
+
+  &--md {
+    width: 36px;
+    height: 36px;
+    font-size: fs('sm');
+  }
+
+  &--lg {
+    width: 48px;
+    height: 48px;
+    font-size: fs('md');
+  }
+
+  &--xl {
+    width: 72px;
+    height: 72px;
+    font-size: fs('xl');
+  }
+
+  @each $name in $avatar-colors {
+    &--#{$name} {
+      background: gradient($name);
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__fallback {
+    @include center;
+    font-size: 1em;
+    line-height: 1;
+
+    svg {
+      font-size: 1.3em;
+    }
+  }
+}

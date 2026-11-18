@@ -1,0 +1,116 @@
+@use 'sass:list';
+
+$chip-variants: (
+  'success': (
+    'success',
+    'success-soft',
+  ),
+  'warning': (
+    'warning',
+    'warning-soft',
+  ),
+  'danger': (
+    'danger',
+    'danger-soft',
+  ),
+  'accent': (
+    'accent-text',
+    'accent-soft',
+  ),
+  'neutral': (
+    'text',
+    'bg-elevated',
+  ),
+);
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  max-width: 100%;
+  font-size: fs('sm');
+  font-weight: fw('medium');
+  border: 1px solid transparent;
+  border-radius: radius('full');
+  transition:
+    background-color $transition-fast,
+    border-color $transition-fast,
+    color $transition-fast;
+
+  &__main {
+    @include flex($align: center, $gap: space('2'));
+    height: 100%;
+    min-width: 0;
+    padding: 0 space('3');
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    border-radius: inherit;
+  }
+
+  button.chip__main {
+    @include pressable;
+    @include focus-ring;
+  }
+
+  &__icon {
+    @include center;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+
+  &__label {
+    @include truncate;
+  }
+
+  &__remove {
+    @include center;
+    @include pressable;
+    @include focus-ring;
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    margin-right: space('1');
+    padding: 0;
+    font-size: 14px;
+    color: inherit;
+    background: none;
+    border: 0;
+    border-radius: radius('full');
+    opacity: 0.7;
+
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        background: color('ripple');
+        opacity: 1;
+      }
+    }
+  }
+
+  @each $name, $tokens in $chip-variants {
+    &--#{$name} {
+      color: color(list.nth($tokens, 1));
+      background: color(list.nth($tokens, 2));
+    }
+  }
+
+  &--clickable {
+    @media (hover: hover) {
+      &:hover:not(.chip--disabled) {
+        border-color: color('border');
+      }
+    }
+  }
+
+  &--selected {
+    color: color('text-on-accent');
+    background: color('accent');
+    border-color: color('accent');
+  }
+
+  &--disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+}

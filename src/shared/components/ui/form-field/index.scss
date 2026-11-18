@@ -1,0 +1,28 @@
+.form-field {
+  @include flex(column, $gap: space('2'));
+  min-width: 0;
+
+  &__label {
+    font-size: fs('sm');
+    font-weight: fw('medium');
+    color: color('text');
+    cursor: pointer;
+  }
+
+  &__required {
+    margin-left: space('1');
+    color: color('danger');
+  }
+
+  &__message {
+    margin: 0;
+    padding: 0 space('1');
+    font-size: fs('xs');
+    line-height: 1.4;
+    color: color('text-hint');
+  }
+
+  &--error &__message {
+    color: color('danger');
+  }
+}

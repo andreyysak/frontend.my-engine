@@ -1,0 +1,72 @@
+.card {
+  @include flex(column, $gap: space('4'));
+  @include surface(color('bg-secondary'), radius('lg'));
+  min-width: 0;
+  border: 1px solid color('divider');
+  transition:
+    background-color $transition-fast,
+    border-color $transition-fast,
+    transform $transition-fast;
+
+  &--padding-none {
+    padding: 0;
+  }
+
+  &--padding-sm {
+    padding: space('3');
+  }
+
+  &--padding-md {
+    padding: space('5');
+  }
+
+  &--padding-lg {
+    padding: space('6');
+  }
+
+  &--interactive {
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        background: color('bg-elevated');
+        border-color: color('border');
+      }
+    }
+
+    &:active {
+      transform: scale(0.99);
+    }
+  }
+
+  &__header {
+    @include flex($justify: space-between, $align: flex-start, $gap: space('3'));
+  }
+
+  &__heading {
+    @include flex(column, $gap: space('1'));
+    min-width: 0;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: fs('md');
+    font-weight: fw('semibold');
+    color: color('text');
+  }
+
+  &__description {
+    margin: 0;
+    font-size: fs('sm');
+    color: color('text-hint');
+  }
+
+  &__actions {
+    @include flex($align: center, $gap: space('2'));
+    flex-shrink: 0;
+  }
+
+  &__body {
+    min-width: 0;
+  }
+}

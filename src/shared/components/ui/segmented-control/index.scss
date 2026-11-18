@@ -1,0 +1,86 @@
+.segmented-control {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 3px;
+  background: color('bg');
+  border: 1px solid color('border');
+  border-radius: radius('md');
+
+  &--full {
+    display: grid;
+    width: 100%;
+  }
+
+  &__thumb {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: calc((100% - 6px) / var(--segments));
+    background: color('bg-elevated');
+    border-radius: radius('sm');
+    box-shadow: shadow('sm');
+    transform: translateX(calc(var(--index) * 100%));
+    transition: transform $transition-base;
+    pointer-events: none;
+  }
+
+  &--empty &__thumb {
+    opacity: 0;
+  }
+
+  &__option {
+    @include flex($align: center, $justify: center, $gap: space('2'));
+    @include focus-ring;
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+    padding: 0 space('4');
+    font-family: inherit;
+    font-weight: fw('medium');
+    color: color('text-hint');
+    white-space: nowrap;
+    background: transparent;
+    border: 0;
+    border-radius: radius('sm');
+    cursor: pointer;
+    transition: color $transition-fast;
+
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        color: color('text');
+      }
+    }
+
+    &--active {
+      color: color('text');
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.4;
+    }
+  }
+
+  &__icon {
+    @include center;
+    font-size: 1.2em;
+  }
+
+  &__label {
+    @include truncate;
+  }
+
+  &--sm &__option {
+    height: 28px;
+    padding: 0 space('3');
+    font-size: fs('xs');
+  }
+
+  &--md &__option {
+    height: 34px;
+    font-size: fs('sm');
+  }
+}

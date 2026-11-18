@@ -1,0 +1,106 @@
+.checkbox {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: space('3');
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &__input {
+    @include visually-hidden;
+  }
+
+  &__box {
+    @include center;
+    position: relative;
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    font-size: 16px;
+    color: color('text-on-accent');
+    background: color('bg');
+    border: 2px solid color('text-hint');
+    border-radius: radius('xs');
+    transition:
+      background-color $transition-fast,
+      border-color $transition-fast,
+      box-shadow $transition-fast;
+  }
+
+  &__check {
+    @include center;
+    opacity: 0;
+    transform: scale(0.5);
+    transition:
+      opacity $transition-fast,
+      transform $transition-fast;
+  }
+
+  &__dash {
+    position: absolute;
+    width: 10px;
+    height: 2px;
+    background: currentColor;
+    border-radius: radius('full');
+    opacity: 0;
+    transition: opacity $transition-fast;
+  }
+
+  &__text {
+    @include flex(column, $gap: 2px);
+    min-width: 0;
+  }
+
+  &__label {
+    font-size: fs('sm');
+    line-height: 1.4;
+    color: color('text');
+  }
+
+  &__description {
+    font-size: fs('xs');
+    line-height: 1.4;
+    color: color('text-hint');
+  }
+
+  @media (hover: hover) {
+    &:hover &__input:not(:disabled) + &__box {
+      border-color: color('accent-text');
+    }
+  }
+
+  &__input:checked + &__box,
+  &__input:indeterminate + &__box {
+    background: color('accent');
+    border-color: color('accent');
+  }
+
+  &__input:checked + &__box &__check {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  &__input:indeterminate + &__box &__check {
+    opacity: 0;
+  }
+
+  &__input:indeterminate + &__box &__dash {
+    opacity: 1;
+  }
+
+  &__input:focus-visible + &__box {
+    box-shadow: 0 0 0 3px color('accent-soft');
+    outline: 2px solid color('accent-text');
+    outline-offset: 2px;
+  }
+
+  &--error &__box {
+    border-color: color('danger');
+  }
+
+  &--disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+}

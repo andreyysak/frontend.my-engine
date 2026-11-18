@@ -1,0 +1,70 @@
+.progress-bar {
+  @include flex(column, $gap: space('2'));
+  min-width: 0;
+
+  &__header {
+    @include flex($justify: space-between, $align: baseline, $gap: space('3'));
+  }
+
+  &__label {
+    @include truncate;
+    font-size: fs('sm');
+    color: color('text');
+  }
+
+  &__value {
+    flex-shrink: 0;
+    font-size: fs('xs');
+    font-weight: fw('medium');
+    font-variant-numeric: tabular-nums;
+    color: color('text-hint');
+  }
+
+  &__track {
+    width: 100%;
+    overflow: hidden;
+    background: color('bg');
+    border-radius: radius('full');
+  }
+
+  &--sm &__track {
+    height: 4px;
+  }
+
+  &--md &__track {
+    height: 8px;
+  }
+
+  &--lg &__track {
+    height: 12px;
+  }
+
+  &__fill {
+    height: 100%;
+    min-width: 4px;
+    border-radius: radius('full');
+    transition:
+      width 0.4s ease,
+      background-color $transition-base;
+
+    &--success {
+      background: color('success');
+    }
+
+    &--warning {
+      background: color('warning');
+    }
+
+    &--danger {
+      background: color('danger');
+    }
+
+    &--accent {
+      background: color('accent');
+    }
+
+    &--neutral {
+      background: color('text-hint');
+    }
+  }
+}

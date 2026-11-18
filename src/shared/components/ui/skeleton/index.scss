@@ -1,0 +1,87 @@
+@keyframes skeleton-wave {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton {
+  display: block;
+  min-width: 0;
+
+  &__block {
+    display: block;
+    width: 100%;
+    height: 16px;
+    background: linear-gradient(
+      90deg,
+      color('bg-secondary') 25%,
+      color('bg-elevated') 50%,
+      color('bg-secondary') 75%
+    );
+    background-size: 200% 100%;
+    border-radius: radius('xs');
+    animation: skeleton-wave 1.6s linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  &--text {
+    @include flex(column, $gap: space('2'));
+  }
+
+  &--rect &__block {
+    height: 80px;
+    border-radius: radius('md');
+  }
+
+  &--circle {
+    display: inline-block;
+  }
+
+  &--circle &__block {
+    width: 40px;
+    height: 40px;
+    border-radius: radius('full');
+  }
+
+  &--card {
+    @include flex(column, $gap: space('3'));
+    padding: space('4');
+    background: color('bg-secondary');
+    border: 1px solid color('divider');
+    border-radius: radius('lg');
+  }
+
+  &--row {
+    @include flex($align: center, $gap: space('3'));
+    padding: space('2') 0;
+  }
+
+  &__media {
+    height: 120px;
+    border-radius: radius('md');
+  }
+
+  &__avatar {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: radius('full');
+  }
+
+  &__lines {
+    @include flex(column, $gap: space('2'));
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__line {
+    height: 12px;
+  }
+}

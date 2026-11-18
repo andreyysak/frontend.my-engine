@@ -12,7 +12,12 @@ Planned backend: **Firebase** (Auth + Firestore, Cloud Functions/FCM for reminde
 
 ## Tasks / tickets
 
-Tickets and task descriptions live in Notion (the "Projects" page). The link is intentionally not stored here because the repository is public; ask the owner for it if needed.
+Tickets and task descriptions live in Jira (project "MyEngine", issue keys `SCRUM-*`). The link is intentionally not stored here because the repository is public; ask the owner for it if needed.
+
+- Epics are the stages ("Етап N · ..."), issues are children of an epic. The ticket number from the old plan stays in the title (`2.01 Button: ...`, tests are `Т.NN`).
+- Issue types: Feature → Story, Tech and Tests → Task. Labels: `dev`/`design` plus an area label (`ui-kit`, `layout`, `analytics`, `garage`, `maintenance`, `fuel`, `trips`, `auth`, `settings`, `polish`, `tests`).
+- Each ticket carries a detailed description (what to do, dependencies, acceptance criteria), so Jira is the source of truth.
+- Notion is kept only as an archive of the original plan and is no longer updated.
 
 ## Working agreement
 
@@ -56,7 +61,9 @@ Defined in two places that must be kept in sync: `resolve.alias` in `vite.config
 
 Shared code lives in `src/shared` (`api`, `assets/{fonts,img,styles}`, `components`, `types`, `utils`).
 
-UI kit components live in `src/shared/components/ui/<name>` (`index.tsx` + `index.scss`, BEM block named after the folder). `CoreButton` (`ui/core-button`): extends native `<button>` props, `variant` (`primary` | `secondary` | `ghost` | `danger`, default `primary`), `size` (`sm` | `md` | `lg`, default `md`), `icon`, `loading` (spinner, disables the button), `fullWidth`; `type` defaults to `button`; without `children` it renders as a square icon-only button.
+UI kit components live in `src/shared/components/ui/<name>` (`index.tsx` + `index.scss`, BEM block named after the folder). `CoreButton` (`ui/core-button`): extends native `<button>` props, `variant` (`primary` | `secondary` | `ghost` | `danger`, default `primary`), `size` (`sm` | `md` | `lg`, default `md`), `icon`, `loading` (spinner, disables the button), `fullWidth`; `type` defaults to `button`; without `children` it renders as a square icon-only button. `CoreInput` (`ui/core-input`): extends native `<input>` props (native `size` is replaced), `size` (`sm` | `md` | `lg`, same heights as `CoreButton`), `icon` (leading), `suffix` (trailing, e.g. units), `hint`, `error` (`true` for the red state only, a string also shows the message instead of `hint`), `rounded`; `className` goes to the wrapper, the rest to the `<input>`; the message is linked via `aria-describedby`, `id` falls back to `useId()`. Label is not part of it (planned `FormField`). The header search uses it (`header__search`).
+
+Other UI kit components in `ui/`: `IconButton`, `Textarea`, `FormField` (render-prop children giving `id`/`aria-*` to the control), `Checkbox`, `Switch`, `Select`, `DatePicker` (native `type="date"` via `CoreInput`), `SegmentedControl<T>`, `Card`, `ListItem` + `ListGroup`, `Badge`, `Chip`, `ProgressBar`, `Avatar`, `Divider`, `EmptyState`, `Skeleton`, `Modal` (portal, focus trap), `ConfirmDialog`, `Dropdown`, `Tabs<T>`, `Table<T>`, `PageHeader`, `Toast` (`ToastProvider` is in `AppProviders`; `useToast` lives in `ui/toast/toast-context.ts`). Shared helpers: `cx` (`@shared/utils/cx`), `useOutsideClick` (`src/shared/hooks`), UI types (`PaletteColor`, `StatusVariant`, `ControlSize`) in `src/shared/types/ui`.
 
 ## App structure / state
 

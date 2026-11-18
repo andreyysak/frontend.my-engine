@@ -1,0 +1,81 @@
+.table {
+  min-width: 0;
+  overflow: hidden;
+  background: color('bg-secondary');
+  border: 1px solid color('divider');
+  border-radius: radius('lg');
+
+  &__scroll {
+    overflow-x: auto;
+  }
+
+  &__element {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: fs('sm');
+  }
+
+  &__caption {
+    padding: space('3') space('4');
+    font-size: fs('xs');
+    color: color('text-hint');
+    text-align: left;
+  }
+
+  &__head {
+    padding: space('3') space('4');
+    font-size: fs('xs');
+    font-weight: fw('semibold');
+    letter-spacing: 0.04em;
+    color: color('text-hint');
+    white-space: nowrap;
+    text-transform: uppercase;
+    background: color('bg-header');
+    border-bottom: 1px solid color('divider');
+  }
+
+  &__cell {
+    padding: space('3') space('4');
+    color: color('text');
+    border-bottom: 1px solid color('divider');
+
+    &--left {
+      text-align: left;
+    }
+
+    &--center {
+      text-align: center;
+    }
+
+    &--right {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  &__row:last-child &__cell {
+    border-bottom: 0;
+  }
+
+  &__row--clickable {
+    cursor: pointer;
+    outline: none;
+    transition: background-color $transition-fast;
+
+    @media (hover: hover) {
+      &:hover {
+        background: color('ripple');
+      }
+    }
+
+    &:focus-visible {
+      background: color('ripple');
+      box-shadow: inset 2px 0 0 color('accent');
+    }
+  }
+
+  &__empty {
+    padding: 0;
+  }
+}

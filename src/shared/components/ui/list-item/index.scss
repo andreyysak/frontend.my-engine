@@ -1,0 +1,122 @@
+$list-item-colors: ('blue', 'green', 'orange', 'cyan', 'red', 'gray', 'purple', 'indigo');
+
+.list-item {
+  @include flex($align: center, $gap: space('3'));
+  width: 100%;
+  min-height: 56px;
+  padding: space('2') space('4');
+  font-family: inherit;
+  font-size: fs('md');
+  color: color('text');
+  text-align: left;
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+
+  &--interactive {
+    @include pressable;
+    @include focus-ring;
+
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        text-decoration: none;
+        background: color('ripple');
+      }
+    }
+  }
+
+  &--disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  &__icon {
+    @include center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+    color: color('text-on-accent');
+    border-radius: radius('xs');
+
+    @each $name in $list-item-colors {
+      &--#{$name} {
+        background: gradient($name);
+      }
+    }
+  }
+
+  &__text {
+    @include flex(column, $gap: 2px);
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    @include truncate;
+    font-size: fs('md');
+  }
+
+  &__description {
+    @include truncate;
+    font-size: fs('sm');
+    color: color('text-hint');
+  }
+
+  &__value {
+    flex-shrink: 0;
+    max-width: 50%;
+    font-size: fs('sm');
+    color: color('text-hint');
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  &__trailing {
+    @include flex($align: center, $gap: space('2'));
+    flex-shrink: 0;
+  }
+
+  &__chevron {
+    @include center;
+    flex-shrink: 0;
+    margin-right: calc(#{space('1')} * -1);
+    font-size: 18px;
+    color: color('text-hint');
+  }
+}
+
+.list-group {
+  @include flex(column, $gap: space('2'));
+  min-width: 0;
+
+  &__title {
+    margin: 0;
+    padding: 0 space('4');
+    font-size: fs('xs');
+    font-weight: fw('semibold');
+    letter-spacing: 0.04em;
+    color: color('text-hint');
+    text-transform: uppercase;
+  }
+
+  &__items {
+    @include surface(color('bg-secondary'), radius('lg'));
+    overflow: hidden;
+    border: 1px solid color('divider');
+
+    > .list-item + .list-item {
+      position: relative;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: calc(#{space('4')} + 32px + #{space('3')});
+        height: 1px;
+        background: color('divider');
+      }
+    }
+  }
+}

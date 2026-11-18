@@ -14,6 +14,12 @@
     @include flex($align: center, $gap: space('3'));
     @include pressable;
 
+    @media (hover: hover) {
+      &:hover {
+        text-decoration: none;
+      }
+    }
+
     &-img {
       width: 40px;
       height: 40px;
@@ -79,49 +85,11 @@
     @include flex($align: center, $gap: space('3'));
   }
 
-  &__input {
-    @include flex($align: center, $gap: space('2'));
+  &__search {
     width: 220px;
-    padding: 0 space('3');
-    height: 36px;
-    color: color('text-hint');
-    background: color('bg');
-    border: 1px solid color('border');
-    border-radius: radius('full');
-    transition:
-      border-color $transition-fast,
-      background-color $transition-fast;
 
-    svg {
-      flex-shrink: 0;
-      font-size: 18px;
-    }
-
-    input {
-      flex: 1;
-      min-width: 0;
-      height: 100%;
-      font-size: fs('sm');
-      color: color('text');
-      background: none;
-      border: 0;
-      outline: none;
-
-      &::placeholder {
-        color: color('text-hint');
-      }
-    }
-
-    @media (hover: hover) {
-      &:hover {
-        border-color: color('text-hint');
-      }
-    }
-
-    &:focus-within {
-      color: color('accent-text');
-      border-color: color('accent');
-      box-shadow: 0 0 0 3px color('accent-soft');
+    &.core-input .core-input__control {
+      height: 36px;
     }
 
     @include down('lg') {

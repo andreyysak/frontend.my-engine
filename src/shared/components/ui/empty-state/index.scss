@@ -1,0 +1,49 @@
+.empty-state {
+  @include flex(column, $align: center, $justify: center, $gap: space('3'));
+  width: 100%;
+  text-align: center;
+
+  &--md {
+    padding: space('10') space('4');
+  }
+
+  &--sm {
+    padding: space('6') space('4');
+  }
+
+  &__icon {
+    @include center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: space('1');
+    font-size: 30px;
+    color: color('accent-text');
+    background: color('accent-soft');
+    border-radius: radius('full');
+  }
+
+  &--sm &__icon {
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: fs('lg');
+    font-weight: fw('semibold');
+    color: color('text');
+  }
+
+  &__description {
+    max-width: 360px;
+    margin: 0;
+    font-size: fs('sm');
+    line-height: 1.5;
+    color: color('text-hint');
+  }
+
+  &__action {
+    margin-top: space('2');
+  }
+}

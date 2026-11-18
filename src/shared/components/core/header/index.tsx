@@ -8,16 +8,17 @@ import {
   SettingsIcon,
 } from '@shared/components/ui/icons.tsx'
 import { NavLink } from 'react-router'
+import { CoreInput } from '@shared/components/ui/core-input'
 
 export const Header = () => {
   return (
     <header className="header">
-      <div className="header__logo">
+      <NavLink to="/" className="header__logo">
         <img className="header__logo-img" src={logo} alt="My Engine logo" />
         <span className="header__logo-title">
           My <span className="header__logo-accent">Engine</span>
         </span>
-      </div>
+      </NavLink>
 
       <nav className="header__navigation">
         <NavLink to="/fuel">
@@ -35,10 +36,15 @@ export const Header = () => {
       </nav>
 
       <div className="header__actions">
-        <div className="header__input">
-          <SearchIcon />
-          <input type="text" placeholder="Search in system" />
-        </div>
+        <CoreInput
+          className="header__search"
+          type="search"
+          size="sm"
+          rounded
+          icon={<SearchIcon />}
+          placeholder="Search in system"
+          aria-label="Search in system"
+        />
         <NavLink to="/settings" className="header__link">
           <SettingsIcon />
         </NavLink>

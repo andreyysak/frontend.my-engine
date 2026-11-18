@@ -1,0 +1,44 @@
+.divider {
+  flex-shrink: 0;
+  color: color('text-hint');
+
+  &--horizontal {
+    width: 100%;
+    height: 1px;
+    background: color('divider');
+  }
+
+  &--vertical {
+    align-self: stretch;
+    width: 1px;
+    min-height: 1em;
+    background: color('divider');
+  }
+
+  &--inset {
+    margin-left: space('4');
+    width: calc(100% - #{space('4')});
+  }
+
+  &--labeled {
+    @include flex($align: center, $gap: space('3'));
+    height: auto;
+    background: none;
+
+    &::before,
+    &::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: color('divider');
+    }
+  }
+
+  &__label {
+    flex-shrink: 0;
+    font-size: fs('xs');
+    font-weight: fw('medium');
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+}
