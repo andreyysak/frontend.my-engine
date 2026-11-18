@@ -9,6 +9,7 @@ import {
 } from '@shared/components/ui/icons.tsx'
 import { NavLink } from 'react-router'
 import { CoreInput } from '@shared/components/ui/core-input'
+import { Avatar } from '@shared/components/ui/avatar'
 
 export const Header = () => {
   return (
@@ -48,9 +49,7 @@ export const Header = () => {
         <NavLink to="/settings" className="header__link">
           <SettingsIcon />
         </NavLink>
-        <a href="#" className="header__profile">
-          AS
-        </a>
+        <Avatar name="Andriy Sak" />
       </div>
     </header>
   )

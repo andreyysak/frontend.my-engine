@@ -118,25 +118,4 @@
       }
     }
   }
-
-  &__profile {
-    @include center;
-    @include pressable;
-    width: 36px;
-    height: 36px;
-    font-size: fs('sm');
-    font-weight: fw('semibold');
-    color: color('text-on-accent');
-    background: linear-gradient(135deg, color('accent-hover'), color('accent-pressed'));
-    border-radius: radius('full');
-    box-shadow: shadow('sm');
-
-    @media (hover: hover) {
-      &:hover {
-        color: color('text-on-accent');
-        text-decoration: none;
-        filter: brightness(1.1);
-      }
-    }
-  }
 }
