@@ -1,11 +1,9 @@
-import type { ReactNode } from 'react'
-
 export type KpiColor = 'blue' | 'green' | 'orange' | 'cyan' | 'red' | 'purple' | 'indigo' | 'gray'
-
+export type KpiIconKey = 'wallet' | 'gauge' | 'road' | 'coins'
 export interface Kpi {
-  key: number
+  id: string
   title: string
-  icon: ReactNode
+  iconKey: KpiIconKey
   value: number
   unit: string
   color: KpiColor
