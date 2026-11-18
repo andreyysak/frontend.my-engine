@@ -1,3 +1,24 @@
+@mixin header-nav-link {
+  @include flex($align: center, $gap: space('2'));
+  @include pressable;
+  font-weight: fw('medium');
+  color: color('text-hint');
+
+  @media (hover: hover) {
+    &:hover {
+      color: color('text');
+      background: color('ripple');
+      text-decoration: none;
+    }
+  }
+
+  &.active,
+  &[aria-current='page'] {
+    color: color('accent-text');
+    background: color('accent-soft');
+  }
+}
+
 .header {
   @include flex($justify: space-between, $align: center);
   @include surface(color('bg-header'), radius('lg'));
@@ -10,9 +31,14 @@
     border-radius: radius('md');
   }
 
+  @include down('sm') {
+    padding: space('2') space('3');
+  }
+
   &__logo {
     @include flex($align: center, $gap: space('3'));
     @include pressable;
+    flex-shrink: 0;
 
     @media (hover: hover) {
       &:hover {
@@ -33,6 +59,7 @@
       font-weight: fw('bold');
       line-height: 1.1;
       letter-spacing: -0.01em;
+      white-space: nowrap;
       color: color('text');
     }
 
@@ -45,58 +72,37 @@
     @include flex($align: center, $gap: space('1'));
 
     a {
-      @include flex($align: center, $gap: space('2'));
-      @include pressable;
+      @include header-nav-link;
       padding: space('2') space('4');
       font-size: fs('sm');
-      font-weight: fw('medium');
-      color: color('text-hint');
       border-radius: radius('full');
 
       svg {
         font-size: 20px;
       }
-
-      @media (hover: hover) {
-        &:hover {
-          color: color('text');
-          background: color('ripple');
-          text-decoration: none;
-        }
-      }
-
-      &.active,
-      &[aria-current='page'] {
-        color: color('accent-text');
-        background: color('accent-soft');
-      }
     }
 
-    @include down('md') {
-      gap: 0;
-
-      a {
-        padding: space('2') space('3');
-      }
+    @include down('lg') {
+      display: none;
     }
   }
 
   &__actions {
     @include flex($align: center, $gap: space('3'));
+
+    @include down('md') {
+      gap: space('2');
+    }
   }
 
-  &__search {
+  &__search.core-input {
     width: 220px;
 
-    &.core-input .core-input__control {
+    .core-input__control {
       height: 36px;
     }
 
     @include down('lg') {
-      width: 160px;
-    }
-
-    @include down('md') {
       display: none;
     }
   }
@@ -115,6 +121,33 @@
         color: color('text');
         background: color('ripple');
         text-decoration: none;
+      }
+    }
+
+    @include down('lg') {
+      display: none;
+    }
+  }
+
+  &__burger.icon-button {
+    display: none;
+
+    @include down('lg') {
+      display: inline-flex;
+    }
+  }
+
+  &__drawer-nav {
+    @include flex(column, $gap: space('1'));
+
+    a {
+      @include header-nav-link;
+      padding: space('3') space('4');
+      font-size: fs('md');
+      border-radius: radius('md');
+
+      svg {
+        font-size: 22px;
       }
     }
   }
