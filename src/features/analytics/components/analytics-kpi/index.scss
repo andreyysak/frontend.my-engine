@@ -40,7 +40,19 @@ $kpi-colors: 'blue', 'green', 'orange', 'cyan', 'red', 'purple', 'indigo', 'gray
     min-width: 0;
   }
 
+  &__row {
+    @include flex($align: center, $gap: space('2'));
+    min-width: 0;
+  }
+
+  &__trend {
+    svg {
+      font-size: 12px;
+    }
+  }
+
   &__value {
+    min-width: 0;
     font-size: fs('xl');
     font-weight: fw('bold');
     line-height: 1.1;

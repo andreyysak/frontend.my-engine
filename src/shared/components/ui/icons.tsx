@@ -294,3 +294,15 @@ export const MenuIcon = () => (
     <path {...stroke} d="M4 7h16M4 12h16M4 17h16" />
   </svg>
 )
+
+export const ArrowUpIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+    <path {...stroke} d="M12 19V5M5 12l7-7l7 7" />
+  </svg>
+)
+
+export const ArrowDownIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+    <path {...stroke} d="M12 5v14M5 12l7 7l7-7" />
+  </svg>
+)
