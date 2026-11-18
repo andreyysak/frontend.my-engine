@@ -56,6 +56,8 @@ Defined in two places that must be kept in sync: `resolve.alias` in `vite.config
 
 Shared code lives in `src/shared` (`api`, `assets/{fonts,img,styles}`, `components`, `types`, `utils`).
 
+UI kit components live in `src/shared/components/ui/<name>` (`index.tsx` + `index.scss`, BEM block named after the folder). `CoreButton` (`ui/core-button`): extends native `<button>` props, `variant` (`primary` | `secondary` | `ghost` | `danger`, default `primary`), `size` (`sm` | `md` | `lg`, default `md`), `icon`, `loading` (spinner, disables the button), `fullWidth`; `type` defaults to `button`; without `children` it renders as a square icon-only button.
+
 ## App structure / state
 
 - `src/app` holds only global app setup: `router`, `layouts`, `providers` (`QueryProvider`, composed in `AppProviders` and wrapped around the router in `App.tsx`). No domain logic or data in `app`.
