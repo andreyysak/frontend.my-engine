@@ -1,2 +1,3 @@
 .analytics {
+  @include flex($direction: column, $gap: space('4'));
 }

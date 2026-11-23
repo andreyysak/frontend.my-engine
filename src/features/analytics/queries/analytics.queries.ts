@@ -1,13 +1,15 @@
-import { useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { getKpis } from '@api/kpi'
 
 export const analyticsKeys = {
   all: ['kpis'] as const,
+  byCar: (carId: string | 'all') => ['kpis', carId] as const,
 }
 
-export const useAnalytics = () => {
+export const useAnalytics = (carId: string | 'all') => {
   return useQuery({
-    queryKey: analyticsKeys.all,
-    queryFn: getKpis,
+    queryKey: analyticsKeys.byCar(carId),
+    queryFn: () => getKpis(carId),
+    placeholderData: keepPreviousData,
   })
 }

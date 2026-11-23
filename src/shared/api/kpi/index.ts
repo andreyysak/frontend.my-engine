@@ -1,10 +1,9 @@
 import type { Kpi } from '@shared/types'
-import { kpis } from '@/mocks'
+import { kpis, kpisByCar } from '@/mocks'
 import { delay } from '@shared/utils/delay.ts'
 
-const store: Kpi[] = [...kpis]
-
-export const getKpis = async (): Promise<Kpi[]> => {
+export const getKpis = async (carId: string | 'all' = 'all'): Promise<Kpi[]> => {
   await delay()
-  return [...store]
+  const source = carId === 'all' ? kpis : (kpisByCar[carId] ?? [])
+  return source.map((kpi) => ({ ...kpi }))
 }

@@ -1,9 +1,10 @@
 import './index.scss'
-import { AnalyticsStats } from '@/features/analytics'
+import { AnalyticsCarSelect, AnalyticsStats } from '@/features/analytics'
 
 export const AnalyticsPage = () => {
   return (
     <section className="analytics">
+      <AnalyticsCarSelect />
       <AnalyticsStats />
     </section>
   )
