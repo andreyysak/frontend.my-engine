@@ -37,10 +37,11 @@ Tickets and task descriptions live in Jira (project "MyEngine", issue keys `SCRU
 - `npm run format` / `npm run format:check` — Prettier write / check
 - `npm run preview` — serve the production build
 - `npm test` — all Vitest tests once (`test:watch`, `test:unit`, `test:integration`, `test:ui`, `test:coverage`)
+- `npm run test:e2e` — Playwright e2e (`test:e2e:ui` for the UI mode); one file or test: `npx vitest run <path> -t "<name>"`, `npx playwright test <path> -g "<name>"`
 
 ## Tests and git
 
-Test levels: **unit, integration, ui, e2e**. Unit, integration and ui run on **Vitest** (jsdom, React Testing Library, `@testing-library/user-event`, jest-dom matchers) with `vitest.config.ts` merged over `vite.config.ts`, so aliases and SCSS handling are shared (CSS is not processed in tests). Tests live in `tests/<level>/**/*.test.{ts,tsx}`, import `describe` / `it` / `expect` / `vi` from `vitest` explicitly (no globals); `tests/setup.ts` adds jest-dom and cleanup; `tsconfig.test.json` type-checks `src` and the tests as part of `tsc -b`. Test files are committed; test outputs (`coverage`, `test-results`, `playwright-report`, `blob-report`, `.vitest`, screenshot actual/diff) are gitignored.
+Test levels: **unit, integration, ui, e2e**. Unit, integration and ui run on **Vitest** (jsdom, React Testing Library, `@testing-library/user-event`, jest-dom matchers) with `vitest.config.ts` merged over `vite.config.ts`, so aliases and SCSS handling are shared (CSS is not processed in tests). Tests live in `tests/<level>/**/*.test.{ts,tsx}`, import `describe` / `it` / `expect` / `vi` from `vitest` explicitly (no globals); `tests/setup.ts` adds jest-dom and cleanup; `tsconfig.test.json` type-checks `src` and the tests as part of `tsc -b`. E2E runs on **Playwright** (`playwright.config.ts`, specs in `tests/e2e/*.spec.ts`, projects `desktop` (1440×900) and `mobile` (Pixel 7), Chromium only; it starts its own Vite server on port 5180 or reuses a running one). The mock API delay (300-800 ms) is kept in e2e: specs wait for visible states with web-first assertions instead of disabling it. `tsconfig.node.json` type-checks the Playwright config and specs. Test files are committed; test outputs (`coverage`, `test-results`, `playwright-report`, `blob-report`, `.vitest`, screenshot actual/diff) are gitignored.
 
 Commits and PR descriptions must not carry any Claude attribution: no `Co-Authored-By: Claude ...` trailer, no "Generated with Claude Code" line. Commit messages follow the existing style (`feat: ...`, `fix: ...`, `chore: ...`, `refactor: ...`).
 
