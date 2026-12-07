@@ -9,12 +9,14 @@ import {
   useDeleteCar,
   useSelectedCarStore,
 } from '@/features/cars'
+import { CarFuelPanel } from '@/features/fuel'
 import { CarFormModal, CarHeader, CarHeaderSkeleton, CarTabs } from '@/features/garage'
 import {
   MaintenanceFormModal,
   MaintenanceHistory,
   MaintenanceReminders,
 } from '@/features/maintenance'
+import { CarTripsPanel } from '@/features/trips'
 import { ConfirmDialog } from '@shared/components/ui/confirm-dialog'
 import { CoreButton } from '@shared/components/ui/core-button'
 import { EmptyState } from '@shared/components/ui/empty-state'
@@ -96,6 +98,8 @@ export const CarDetailsPage = () => {
               <MaintenanceHistory carId={car.id} />
             </div>
           ),
+          fuel: <CarFuelPanel carId={car.id} />,
+          trips: <CarTripsPanel carId={car.id} />,
         }}
       />
       <MaintenanceFormModal

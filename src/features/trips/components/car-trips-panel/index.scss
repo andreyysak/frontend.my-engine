@@ -1,0 +1,8 @@
+.car-trips-panel {
+  @include flex($direction: column, $gap: space('4'));
+  min-width: 0;
+
+  &__add {
+    align-self: flex-start;
+  }
+}
