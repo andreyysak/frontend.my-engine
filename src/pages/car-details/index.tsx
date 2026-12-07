@@ -2,7 +2,7 @@ import './index.scss'
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { useCar } from '@/features/cars'
-import { CarFormModal, CarHeader, CarHeaderSkeleton, CarSpecs } from '@/features/garage'
+import { CarFormModal, CarHeader, CarHeaderSkeleton, CarTabs } from '@/features/garage'
 import { CoreButton } from '@shared/components/ui/core-button'
 import { EmptyState } from '@shared/components/ui/empty-state'
 import { CarIcon } from '@shared/components/ui/icons.tsx'
@@ -39,7 +39,7 @@ export const CarDetailsPage = () => {
   return (
     <section className="car-details">
       <CarHeader car={car} onEdit={() => setEditOpen(true)} />
-      <CarSpecs car={car} />
+      <CarTabs car={car} />
       <CarFormModal open={isEditOpen} onClose={() => setEditOpen(false)} car={car} />
     </section>
   )
