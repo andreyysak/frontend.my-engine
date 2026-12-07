@@ -1,0 +1,8 @@
+.error-state {
+  width: 100%;
+
+  .empty-state__icon {
+    color: color('danger');
+    background: color('danger-soft');
+  }
+}

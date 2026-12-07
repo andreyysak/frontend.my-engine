@@ -20,6 +20,7 @@ import { EmptyState } from '@shared/components/ui/empty-state'
 import { ListItem } from '@shared/components/ui/list-item'
 import { Skeleton } from '@shared/components/ui/skeleton'
 import { FuelIcon, MaintenanceIcon, RoadIcon } from '@shared/components/ui/icons.tsx'
+import { ErrorState } from '@shared/components/ui/error-state'
 
 const SKELETON_ROWS = 5
 
@@ -69,7 +70,14 @@ const getEventView = (event: RecentEvent): EventView => {
 
 export const AnalyticsRecentEvents = () => {
   const carId = useAnalyticsStore((state) => state.carId)
-  const { data: events, isError, isLoading, isPlaceholderData } = useRecentEvents(carId)
+  const {
+    data: events,
+    isError,
+    isLoading,
+    isPlaceholderData,
+    isFetching,
+    refetch,
+  } = useRecentEvents(carId)
 
   const renderContent = () => {
     if (isLoading) {
@@ -83,7 +91,9 @@ export const AnalyticsRecentEvents = () => {
     }
 
     if (isError) {
-      return <p className="analytics-recent-events__error">Failed to load events</p>
+      return (
+        <ErrorState title="Failed to load events" onRetry={() => refetch()} retrying={isFetching} />
+      )
     }
 
     if (!events?.length) {

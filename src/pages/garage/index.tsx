@@ -13,9 +13,10 @@ import { CoreButton } from '@shared/components/ui/core-button'
 import { EmptyState } from '@shared/components/ui/empty-state'
 import { PageHeader } from '@shared/components/ui/page-header'
 import { CarIcon, PlusIcon, SearchIcon } from '@shared/components/ui/icons.tsx'
+import { ErrorState } from '@shared/components/ui/error-state'
 
 export const GaragePage = () => {
-  const { data: cars, isError, isLoading } = useCars()
+  const { data: cars, isError, isLoading, isFetching, refetch } = useCars()
   const { filters, setType, setQuery, reset } = useGarageFilters()
   const filtered = useMemo(() => filterCars(cars ?? [], filters), [cars, filters])
   const hasCars = Boolean(cars?.length)
@@ -25,7 +26,16 @@ export const GaragePage = () => {
   const renderContent = () => {
     if (isLoading) return <GarageGridSkeleton />
 
-    if (isError) return <p className="garage__error">Failed to load cars</p>
+    if (isError) {
+      return (
+        <ErrorState
+          size="md"
+          title="Failed to load cars"
+          onRetry={() => refetch()}
+          retrying={isFetching}
+        />
+      )
+    }
 
     if (!hasCars) {
       return (

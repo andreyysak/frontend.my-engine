@@ -5,6 +5,10 @@
 
   transition: opacity $transition-base;
 
+  &__skeleton {
+    border-radius: radius('lg');
+  }
+
   &--stale {
     opacity: 0.5;
   }

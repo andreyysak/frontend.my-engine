@@ -8,6 +8,10 @@
     gap: space('4');
     transition: opacity $transition-base;
 
+    &-skeleton {
+      border-radius: radius('lg');
+    }
+
     &--stale {
       opacity: 0.5;
     }
@@ -26,11 +30,5 @@
     @include down('lg') {
       grid-template-columns: minmax(0, 1fr);
     }
-  }
-
-  &__error {
-    margin: 0;
-    font-size: fs('sm');
-    color: color('danger');
   }
 }

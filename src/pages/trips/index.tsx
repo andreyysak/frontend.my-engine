@@ -19,10 +19,19 @@ import type { TripRecord } from '@/features/trips'
 import { CoreButton } from '@shared/components/ui/core-button'
 import { PageHeader } from '@shared/components/ui/page-header'
 import { PlusIcon } from '@shared/components/ui/icons.tsx'
+import { ErrorState } from '@shared/components/ui/error-state'
+import { Skeleton } from '@shared/components/ui/skeleton'
 
 export const TripsPage = () => {
   const { carId, setCarId } = useTripsCar()
-  const { data: records, isLoading, isError, isPlaceholderData } = useTripRecords(carId)
+  const {
+    data: records,
+    isLoading,
+    isError,
+    isPlaceholderData,
+    isFetching,
+    refetch,
+  } = useTripRecords(carId)
   const distanceUnit = useSettingsStore((state) => state.distanceUnit)
   const kpis = useMemo(
     () => getTripKpis(records ?? [], toIsoDate(), getLocaleFirstDay('uk-UA'), distanceUnit),
@@ -49,6 +58,13 @@ export const TripsPage = () => {
         onChange={setCarId}
         aria-label="Filter by car"
       />
+      {isLoading && (
+        <div className="trips__stats" aria-busy="true" aria-label="Loading statistics">
+          {Array.from({ length: 3 }, (_, index) => (
+            <Skeleton key={index} className="trips__stats-skeleton" height={78} />
+          ))}
+        </div>
+      )}
       {!isLoading && !isError && (
         <div className={cx('trips__stats', isPlaceholderData && 'trips__stats--stale')}>
           {kpis.map((kpi) => (
@@ -58,7 +74,12 @@ export const TripsPage = () => {
       )}
       {!isLoading && !isError && <TripMileageChart trips={records ?? []} />}
       {isError ? (
-        <p className="trips__error">Failed to load trips</p>
+        <ErrorState
+          size="md"
+          title="Failed to load trips"
+          onRetry={() => refetch()}
+          retrying={isFetching}
+        />
       ) : (
         <TripLogTable
           records={records ?? []}

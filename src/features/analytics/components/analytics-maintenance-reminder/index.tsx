@@ -8,10 +8,12 @@ import { Card } from '@shared/components/ui/card'
 import { EmptyState } from '@shared/components/ui/empty-state'
 import { Skeleton } from '@shared/components/ui/skeleton'
 import { CheckCircleIcon } from '@shared/components/ui/icons.tsx'
+import { ErrorState } from '@shared/components/ui/error-state'
 
 export const AnalyticsMaintenanceReminder = () => {
   const carId = useAnalyticsStore((state) => state.carId)
-  const { data, isError, isLoading, isPlaceholderData } = useRemindersDue(carId)
+  const { data, isError, isLoading, isPlaceholderData, isFetching, refetch } =
+    useRemindersDue(carId)
   const items = data?.slice(0, UPCOMING_MAINTENANCE_LIMIT)
 
   const renderContent = () => {
@@ -26,7 +28,13 @@ export const AnalyticsMaintenanceReminder = () => {
     }
 
     if (isError) {
-      return <p className="analytics-maintenance-reminder__error">Failed to load maintenance</p>
+      return (
+        <ErrorState
+          title="Failed to load maintenance"
+          onRetry={() => refetch()}
+          retrying={isFetching}
+        />
+      )
     }
 
     if (!items?.length) {

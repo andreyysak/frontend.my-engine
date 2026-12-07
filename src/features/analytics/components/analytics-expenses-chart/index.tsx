@@ -16,13 +16,21 @@ import { Card } from '@shared/components/ui/card'
 import { EmptyState } from '@shared/components/ui/empty-state'
 import { Skeleton } from '@shared/components/ui/skeleton'
 import { WalletIcon } from '@shared/components/ui/icons.tsx'
+import { ErrorState } from '@shared/components/ui/error-state'
 
 const CHART_HEIGHT = 200
 const COMPACT_MONTHS = 6
 
 export const AnalyticsExpensesChart = () => {
   const carId = useAnalyticsStore((state) => state.carId)
-  const { data: expenses, isError, isLoading, isPlaceholderData } = useMonthlyExpenses(carId)
+  const {
+    data: expenses,
+    isError,
+    isLoading,
+    isPlaceholderData,
+    isFetching,
+    refetch,
+  } = useMonthlyExpenses(carId)
 
   const items = useMemo<BarChartItem[]>(
     () =>
@@ -41,7 +49,13 @@ export const AnalyticsExpensesChart = () => {
     if (isLoading) return <Skeleton variant="rect" width="100%" height={CHART_HEIGHT + 24} />
 
     if (isError) {
-      return <p className="analytics-expenses-chart__error">Failed to load expenses</p>
+      return (
+        <ErrorState
+          title="Failed to load expenses"
+          onRetry={() => refetch()}
+          retrying={isFetching}
+        />
+      )
     }
 
     if (!hasData) {

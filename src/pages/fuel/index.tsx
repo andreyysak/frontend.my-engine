@@ -19,11 +19,15 @@ import { CoreButton } from '@shared/components/ui/core-button'
 import { EmptyState } from '@shared/components/ui/empty-state'
 import { PageHeader } from '@shared/components/ui/page-header'
 import { PlusIcon, SearchIcon } from '@shared/components/ui/icons.tsx'
+import { ErrorState } from '@shared/components/ui/error-state'
+import { Skeleton } from '@shared/components/ui/skeleton'
 
 export const FuelPage = () => {
   const filters = useFuelFilters()
   const [isFormOpen, setFormOpen] = useState(false)
-  const { data, isLoading, isError, isPlaceholderData } = useFuelRecords(filters.carId)
+  const { data, isLoading, isError, isPlaceholderData, isFetching, refetch } = useFuelRecords(
+    filters.carId,
+  )
   const records = useMemo(() => filterByRange(data ?? [], filters.range), [data, filters.range])
   const settings = useSettingsStore()
   const kpis = useMemo(() => getFuelKpis(records, toIsoDate(), settings), [records, settings])
@@ -40,6 +44,13 @@ export const FuelPage = () => {
         }
       />
       <FuelFilters filters={filters} />
+      {isLoading && (
+        <div className="fuel__stats" aria-busy="true" aria-label="Loading statistics">
+          {Array.from({ length: 3 }, (_, index) => (
+            <Skeleton key={index} className="fuel__stats-skeleton" height={78} />
+          ))}
+        </div>
+      )}
       {!isLoading && !isError && records.length > 0 && (
         <div className={cx('fuel__stats', isPlaceholderData && 'fuel__stats--stale')}>
           {kpis.map((kpi) => (
@@ -54,7 +65,12 @@ export const FuelPage = () => {
         </div>
       )}
       {isError ? (
-        <p className="fuel__error">Failed to load the fuel log</p>
+        <ErrorState
+          size="md"
+          title="Failed to load the fuel log"
+          onRetry={() => refetch()}
+          retrying={isFetching}
+        />
       ) : (
         <FuelLogTable
           records={records}

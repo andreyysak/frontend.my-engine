@@ -6,6 +6,7 @@ import { Card } from '@shared/components/ui/card'
 import { EmptyState } from '@shared/components/ui/empty-state'
 import { Skeleton } from '@shared/components/ui/skeleton'
 import { CheckCircleIcon } from '@shared/components/ui/icons.tsx'
+import { ErrorState } from '@shared/components/ui/error-state'
 
 const SKELETON_ROWS = 4
 
@@ -15,7 +16,14 @@ interface Props {
 }
 
 export const MaintenanceReminders: FC<Props> = ({ carId, title = 'Scheduled maintenance' }) => {
-  const { data: items, isError, isLoading, isPlaceholderData } = useRemindersDue(carId)
+  const {
+    data: items,
+    isError,
+    isLoading,
+    isPlaceholderData,
+    isFetching,
+    refetch,
+  } = useRemindersDue(carId)
 
   const renderContent = () => {
     if (isLoading) {
@@ -29,7 +37,13 @@ export const MaintenanceReminders: FC<Props> = ({ carId, title = 'Scheduled main
     }
 
     if (isError) {
-      return <p className="maintenance-reminders__error">Failed to load maintenance</p>
+      return (
+        <ErrorState
+          title="Failed to load maintenance"
+          onRetry={() => refetch()}
+          retrying={isFetching}
+        />
+      )
     }
 
     if (!items?.length) {

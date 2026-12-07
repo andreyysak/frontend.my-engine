@@ -11,12 +11,20 @@ import type { DonutChartSegment } from '@shared/components/ui/donut-chart'
 import { EmptyState } from '@shared/components/ui/empty-state'
 import { Skeleton } from '@shared/components/ui/skeleton'
 import { WalletIcon } from '@shared/components/ui/icons.tsx'
+import { ErrorState } from '@shared/components/ui/error-state'
 
 const CHART_SIZE = 168
 
 export const AnalyticsExpensesBreakdown = () => {
   const carId = useAnalyticsStore((state) => state.carId)
-  const { data: expenses, isError, isLoading, isPlaceholderData } = useMonthlyExpenses(carId)
+  const {
+    data: expenses,
+    isError,
+    isLoading,
+    isPlaceholderData,
+    isFetching,
+    refetch,
+  } = useMonthlyExpenses(carId)
 
   const segments = useMemo<DonutChartSegment[]>(
     () =>
@@ -42,7 +50,13 @@ export const AnalyticsExpensesBreakdown = () => {
     }
 
     if (isError) {
-      return <p className="analytics-expenses-breakdown__error">Failed to load expenses</p>
+      return (
+        <ErrorState
+          title="Failed to load expenses"
+          onRetry={() => refetch()}
+          retrying={isFetching}
+        />
+      )
     }
 
     if (total <= 0) {

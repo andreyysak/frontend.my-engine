@@ -12,6 +12,7 @@ import { EmptyState } from '@shared/components/ui/empty-state'
 import { Table } from '@shared/components/ui/table'
 import type { TableColumn } from '@shared/components/ui/table'
 import { MaintenanceIcon } from '@shared/components/ui/icons.tsx'
+import { ErrorState } from '@shared/components/ui/error-state'
 
 const getWorks = (record: MaintenanceRecord) =>
   record.items.map((item) => MAINTENANCE_TYPE_LABELS[item.type]).join(', ')
@@ -21,7 +22,14 @@ interface Props {
 }
 
 export const MaintenanceHistory: FC<Props> = ({ carId }) => {
-  const { data: records, isLoading, isError, isPlaceholderData } = useMaintenanceHistory(carId)
+  const {
+    data: records,
+    isLoading,
+    isError,
+    isPlaceholderData,
+    isFetching,
+    refetch,
+  } = useMaintenanceHistory(carId)
 
   const columns = useMemo<TableColumn<MaintenanceRecord>[]>(
     () => [
@@ -73,7 +81,11 @@ export const MaintenanceHistory: FC<Props> = ({ carId }) => {
       description={records?.length ? `${records.length} records, newest first` : undefined}
     >
       {isError ? (
-        <p className="maintenance-history__error">Failed to load service history</p>
+        <ErrorState
+          title="Failed to load service history"
+          onRetry={() => refetch()}
+          retrying={isFetching}
+        />
       ) : (
         <Table
           columns={columns}
