@@ -1,8 +1,9 @@
 import './index.scss'
 import type { FC } from 'react'
 import { MAINTENANCE_TYPE_LABELS } from '@shared/types'
-import { getCarTitle } from '@/features/cars'
-import type { CarReminderDue } from '@/features/cars'
+import type { CarReminderDue } from '@/features/cars/services/reminders-due.service.ts'
+import { getCarTitle } from '@/features/cars/utils/get-car-title.ts'
+import { cx } from '@shared/utils/cx'
 import { REMINDER_STATUS_LABELS, REMINDER_STATUS_VARIANT } from '@shared/utils/reminder-due.ts'
 import { Badge } from '@shared/components/ui/badge'
 import { ProgressBar } from '@shared/components/ui/progress-bar'
@@ -34,18 +35,21 @@ const formatRemaining = ({ remainingDistance, remainingDays }: CarReminderDue) =
 interface Props {
   data: CarReminderDue
   showCar?: boolean
+  className?: string
 }
 
-export const AnalyticsMaintenance: FC<Props> = ({ data, showCar = false }) => {
+export const ReminderRow: FC<Props> = ({ data, showCar = false, className }) => {
   const title = MAINTENANCE_TYPE_LABELS[data.type]
   const variant = REMINDER_STATUS_VARIANT[data.status]
 
   return (
-    <li className="analytics-maintenance">
-      <div className="analytics-maintenance__header">
-        <div className="analytics-maintenance__heading">
-          <span className="analytics-maintenance__title">{title}</span>
-          {showCar && <span className="analytics-maintenance__car">{getCarTitle(data.car)}</span>}
+    <div className={cx('reminder-row', `reminder-row--${data.status}`, className)}>
+      <div className="reminder-row__header">
+        <div className="reminder-row__heading">
+          <span className="reminder-row__title" title={title}>
+            {title}
+          </span>
+          {showCar && <span className="reminder-row__car">{getCarTitle(data.car)}</span>}
         </div>
         <Badge variant={variant} size="sm" dot>
           {REMINDER_STATUS_LABELS[data.status]}
@@ -57,7 +61,7 @@ export const AnalyticsMaintenance: FC<Props> = ({ data, showCar = false }) => {
         size="sm"
         aria-label={`${title}: interval used`}
       />
-      <span className="analytics-maintenance__remaining">{formatRemaining(data)}</span>
-    </li>
+      <span className="reminder-row__remaining">{formatRemaining(data)}</span>
+    </div>
   )
 }

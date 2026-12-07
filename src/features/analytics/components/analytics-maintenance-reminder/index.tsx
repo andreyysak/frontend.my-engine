@@ -1,8 +1,7 @@
 import './index.scss'
 import { Link } from 'react-router'
 import { cx } from '@shared/utils/cx'
-import { AnalyticsMaintenance } from '@/features/analytics/components/analytics-maintenance'
-import { useRemindersDue } from '@/features/cars'
+import { ReminderRow, useRemindersDue } from '@/features/cars'
 import { UPCOMING_MAINTENANCE_LIMIT } from '@/features/analytics/services/analytics.services.ts'
 import { useAnalyticsStore } from '@/features/analytics/store/analytics.store.ts'
 import { Card } from '@shared/components/ui/card'
@@ -44,7 +43,9 @@ export const AnalyticsMaintenanceReminder = () => {
     return (
       <ul className="analytics-maintenance-reminder__list">
         {items.map((item) => (
-          <AnalyticsMaintenance key={item.reminderId} data={item} showCar={carId === 'all'} />
+          <li key={item.reminderId} className="analytics-maintenance-reminder__item">
+            <ReminderRow data={item} showCar={carId === 'all'} />
+          </li>
         ))}
       </ul>
     )
