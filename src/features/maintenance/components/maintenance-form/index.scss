@@ -1,0 +1,25 @@
+.maintenance-form {
+  @include flex($direction: column, $gap: space('5'));
+
+  &__section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: space('4');
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    @include down('sm') {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__field {
+    min-width: 0;
+
+    &--wide {
+      grid-column: 1 / -1;
+    }
+  }
+}

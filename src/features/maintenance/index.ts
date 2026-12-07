@@ -2,3 +2,4 @@ export { MaintenanceReminders } from './components/maintenance-reminders/index.t
 export { useMaintenanceCar } from './hooks/use-maintenance-car.ts'
 export { MaintenanceHistory } from './components/maintenance-history/index.tsx'
 export { maintenanceKeys } from './queries/maintenance.queries.ts'
+export { MaintenanceFormModal } from './components/maintenance-form-modal/index.tsx'
