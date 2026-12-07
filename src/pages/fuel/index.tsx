@@ -7,6 +7,7 @@ import {
   FuelConsumptionChart,
   FuelFilters,
   FuelFormModal,
+  FuelPriceChart,
   FuelLogTable,
   filterByRange,
   getFuelKpis,
@@ -47,6 +48,7 @@ export const FuelPage = () => {
       {!isLoading && !isError && records.length > 0 && (
         <div className="fuel__charts">
           <FuelConsumptionChart records={records} />
+          <FuelPriceChart records={records} />
         </div>
       )}
       {isError ? (

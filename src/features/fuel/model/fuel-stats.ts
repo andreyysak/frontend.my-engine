@@ -114,3 +114,17 @@ export const getFuelKpis = (logs: FuelLog[], today: string): Kpi[] => {
 
   return kpis.filter((kpi): kpi is Kpi => kpi !== null)
 }
+
+export const getPriceSeries = (logs: FuelLog[]) => {
+  const refuels = logs.filter(isRefuel)
+  const counts = new Map<RefuelLog['fuel'], number>()
+  refuels.forEach((log) => counts.set(log.fuel, (counts.get(log.fuel) ?? 0) + 1))
+  const fuel = [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0]
+
+  return {
+    fuel,
+    logs: refuels
+      .filter((log) => log.fuel === fuel)
+      .sort((a, b) => a.date.localeCompare(b.date) || a.odometer - b.odometer),
+  }
+}
