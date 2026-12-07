@@ -1,2 +1,9 @@
 .garage {
+  @include flex($direction: column, $gap: space('4'));
+
+  &__error {
+    margin: 0;
+    font-size: fs('sm');
+    color: color('danger');
+  }
 }

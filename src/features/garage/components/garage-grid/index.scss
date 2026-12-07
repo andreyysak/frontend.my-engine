@@ -1,0 +1,17 @@
+.garage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: space('4');
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include down('sm') {
+    grid-template-columns: minmax(0, 1fr);
+    gap: space('3');
+  }
+
+  &__item {
+    min-width: 0;
+  }
+}
