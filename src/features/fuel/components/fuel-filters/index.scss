@@ -1,0 +1,34 @@
+.fuel-filters {
+  @include flex($align: center, $gap: space('3'));
+  flex-wrap: wrap;
+
+  &__car {
+    width: 240px;
+  }
+
+  &__range {
+    @include flex($align: center, $gap: space('2'));
+  }
+
+  &__dash {
+    color: color('text-hint');
+  }
+
+  @include down('md') {
+    flex-direction: column;
+    align-items: stretch;
+
+    &__car {
+      width: 100%;
+    }
+
+    &__period {
+      overflow-x: auto;
+    }
+
+    &__range {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+  }
+}

@@ -1,3 +1,6 @@
 export { FuelLogTable } from './components/fuel-log-table/index.tsx'
 export { fuelKeys, useFuelRecords } from './queries/fuel.queries.ts'
 export type { FuelRecord } from './queries/fuel.queries.ts'
+export { FuelFilters } from './components/fuel-filters/index.tsx'
+export { useFuelFilters } from './hooks/use-fuel-filters.ts'
+export { filterByRange } from './model/fuel-filters.ts'
