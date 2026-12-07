@@ -4,6 +4,7 @@ import {
   AnalyticsExpensesBreakdown,
   AnalyticsExpensesChart,
   AnalyticsMaintenanceReminder,
+  AnalyticsRecentEvents,
   AnalyticsStats,
 } from '@/features/analytics'
 
@@ -18,6 +19,7 @@ export const AnalyticsPage = () => {
       </div>
       <div className="analytics__row">
         <AnalyticsExpensesBreakdown />
+        <AnalyticsRecentEvents />
       </div>
     </section>
   )

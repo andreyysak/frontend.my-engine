@@ -19,3 +19,6 @@ export const formatMonthLong = (month: string) =>
 
 export const getExpenseTotal = (expense: MonthlyExpense, categories = EXPENSE_CATEGORIES) =>
   categories.reduce((sum, category: ExpenseCategory) => sum + expense[category], 0)
+
+export const formatDate = (date: string) =>
+  new Date(`${date}T00:00:00`).toLocaleString('en', { day: 'numeric', month: 'short' })
