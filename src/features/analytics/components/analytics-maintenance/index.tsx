@@ -2,14 +2,14 @@ import './index.scss'
 import type { FC } from 'react'
 import { MAINTENANCE_TYPE_LABELS } from '@shared/types'
 import { getCarTitle } from '@/features/cars'
-import type { UpcomingMaintenance } from '@/features/analytics/services/analytics.services.ts'
+import type { CarReminderDue } from '@/features/cars'
 import { REMINDER_STATUS_LABELS, REMINDER_STATUS_VARIANT } from '@shared/utils/reminder-due.ts'
 import { Badge } from '@shared/components/ui/badge'
 import { ProgressBar } from '@shared/components/ui/progress-bar'
 
 const formatNumber = (value: number) => Math.abs(value).toLocaleString('uk-UA')
 
-const formatRemaining = ({ remainingDistance, remainingDays }: UpcomingMaintenance) => {
+const formatRemaining = ({ remainingDistance, remainingDays }: CarReminderDue) => {
   const parts: string[] = []
 
   if (remainingDistance !== undefined) {
@@ -32,7 +32,7 @@ const formatRemaining = ({ remainingDistance, remainingDays }: UpcomingMaintenan
 }
 
 interface Props {
-  data: UpcomingMaintenance
+  data: CarReminderDue
   showCar?: boolean
 }
 

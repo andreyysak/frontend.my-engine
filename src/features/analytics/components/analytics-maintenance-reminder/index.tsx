@@ -2,7 +2,7 @@ import './index.scss'
 import { Link } from 'react-router'
 import { cx } from '@shared/utils/cx'
 import { AnalyticsMaintenance } from '@/features/analytics/components/analytics-maintenance'
-import { useUpcomingMaintenance } from '@/features/analytics/queries/analytics.queries.ts'
+import { useRemindersDue } from '@/features/cars'
 import { UPCOMING_MAINTENANCE_LIMIT } from '@/features/analytics/services/analytics.services.ts'
 import { useAnalyticsStore } from '@/features/analytics/store/analytics.store.ts'
 import { Card } from '@shared/components/ui/card'
@@ -12,7 +12,8 @@ import { CheckCircleIcon } from '@shared/components/ui/icons.tsx'
 
 export const AnalyticsMaintenanceReminder = () => {
   const carId = useAnalyticsStore((state) => state.carId)
-  const { data: items, isError, isLoading, isPlaceholderData } = useUpcomingMaintenance(carId)
+  const { data, isError, isLoading, isPlaceholderData } = useRemindersDue(carId)
+  const items = data?.slice(0, UPCOMING_MAINTENANCE_LIMIT)
 
   const renderContent = () => {
     if (isLoading) {

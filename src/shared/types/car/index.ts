@@ -35,3 +35,31 @@ export interface Car {
   transmission: CarTransmission
   dimensions?: CarDimensions
 }
+
+export const CAR_TYPE_LABELS: Record<CarType, string> = {
+  car: 'Car',
+  motorcycle: 'Motorcycle',
+  truck: 'Truck',
+}
+
+export const POWERTRAIN_LABELS: Record<PowertrainType, string> = {
+  diesel: 'Diesel',
+  gasoline: 'Gasoline',
+  gasoline_lpg: 'Gasoline + LPG',
+  electric: 'Electric',
+  hybrid: 'Hybrid',
+  phev: 'Plug-in hybrid',
+}
+
+export const GEARBOX_LABELS: Record<GearboxType, string> = {
+  manual: 'Manual',
+  automatic: 'Automatic',
+  robot: 'Robotic',
+  cvt: 'CVT',
+}
+
+export const DRIVE_LABELS: Record<DriveType, string> = {
+  fwd: 'Front-wheel drive',
+  rwd: 'Rear-wheel drive',
+  awd: 'All-wheel drive',
+}

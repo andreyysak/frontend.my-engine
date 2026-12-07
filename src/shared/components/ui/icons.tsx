@@ -235,6 +235,26 @@ export const CarIcon = () => (
   </svg>
 )
 
+export const MotorcycleIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+    <g {...stroke}>
+      <circle cx="5.5" cy="16.5" r="3" />
+      <circle cx="18.5" cy="16.5" r="3" />
+      <path d="M5.5 16.5L9 10h5l2.5 6.5M14 10l-1.5-3H10M16 6h2.5l-2 4" />
+    </g>
+  </svg>
+)
+
+export const TruckIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+    <g {...stroke}>
+      <path d="M3 6h11v10H3zM14 9h4l3 3.5V16h-7" />
+      <circle cx="7" cy="17.5" r="1.5" />
+      <circle cx="17" cy="17.5" r="1.5" />
+    </g>
+  </svg>
+)
+
 export const UserIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
     <g {...stroke}>
