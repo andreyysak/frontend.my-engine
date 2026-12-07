@@ -1,0 +1,11 @@
+.car-specs {
+  @include flex($direction: column, $gap: space('5'));
+  min-width: 0;
+  max-width: 640px;
+
+  &__vin {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+}
