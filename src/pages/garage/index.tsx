@@ -1,7 +1,8 @@
 import './index.scss'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useCars } from '@/features/cars'
 import {
+  CarFormModal,
   GarageFilters,
   GarageGrid,
   GarageGridSkeleton,
@@ -18,6 +19,8 @@ export const GaragePage = () => {
   const { filters, setType, setQuery, reset } = useGarageFilters()
   const filtered = useMemo(() => filterCars(cars ?? [], filters), [cars, filters])
   const hasCars = Boolean(cars?.length)
+  const [isAddOpen, setAddOpen] = useState(false)
+  const openAdd = () => setAddOpen(true)
 
   const renderContent = () => {
     if (isLoading) return <GarageGridSkeleton />
@@ -30,7 +33,11 @@ export const GaragePage = () => {
           icon={<CarIcon />}
           title="No cars yet"
           description="Add your first vehicle to start tracking fuel, trips and maintenance"
-          action={<CoreButton icon={<PlusIcon />}>Add car</CoreButton>}
+          action={
+            <CoreButton icon={<PlusIcon />} onClick={openAdd}>
+              Add car
+            </CoreButton>
+          }
         />
       )
     }
@@ -58,12 +65,17 @@ export const GaragePage = () => {
       <PageHeader
         title="Garage"
         description="All your vehicles in one place"
-        actions={<CoreButton icon={<PlusIcon />}>Add car</CoreButton>}
+        actions={
+          <CoreButton icon={<PlusIcon />} onClick={openAdd}>
+            Add car
+          </CoreButton>
+        }
       />
       {(isLoading || hasCars) && (
         <GarageFilters filters={filters} onTypeChange={setType} onQueryChange={setQuery} />
       )}
       {renderContent()}
+      <CarFormModal open={isAddOpen} onClose={() => setAddOpen(false)} />
     </section>
   )
 }
