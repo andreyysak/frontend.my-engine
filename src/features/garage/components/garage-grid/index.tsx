@@ -11,7 +11,7 @@ interface Props {
 }
 
 export const GarageGrid: FC<Props> = ({ cars }) => {
-  const { data: reminders } = useRemindersDue('all')
+  const { data: reminders, isLoading } = useRemindersDue('all')
 
   const nextByCar = useMemo(() => {
     const map = new Map<string, CarReminderDue>()
@@ -25,7 +25,7 @@ export const GarageGrid: FC<Props> = ({ cars }) => {
     <ul className="garage-grid">
       {cars.map((car) => (
         <li key={car.id} className="garage-grid__item">
-          <CarCard car={car} nextMaintenance={nextByCar.get(car.id)} />
+          <CarCard car={car} nextMaintenance={nextByCar.get(car.id)} remindersLoading={isLoading} />
         </li>
       ))}
     </ul>

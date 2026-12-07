@@ -1,2 +1,5 @@
 export { CarCard } from './components/car-card/index.tsx'
 export { GarageGrid } from './components/garage-grid/index.tsx'
+export { GarageFilters } from './components/garage-filters/index.tsx'
+export { useGarageFilters } from './hooks/use-garage-filters.ts'
+export { filterCars } from './utils/filter-cars.ts'

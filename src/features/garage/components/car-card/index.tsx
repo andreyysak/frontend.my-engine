@@ -13,9 +13,10 @@ import { Card } from '@shared/components/ui/card'
 interface Props {
   car: Car
   nextMaintenance?: CarReminderDue
+  remindersLoading?: boolean
 }
 
-export const CarCard: FC<Props> = ({ car, nextMaintenance }) => {
+export const CarCard: FC<Props> = ({ car, nextMaintenance, remindersLoading = false }) => {
   const Icon = CAR_TYPE_ICONS[car.type]
   const title = getCarTitle(car)
 
@@ -44,7 +45,7 @@ export const CarCard: FC<Props> = ({ car, nextMaintenance }) => {
             {car.mileage.toLocaleString('uk-UA')}
             <span className="car-card__unit">km</span>
           </span>
-          {nextMaintenance ? (
+          {remindersLoading ? null : nextMaintenance ? (
             <Badge
               className="car-card__badge"
               variant={REMINDER_STATUS_VARIANT[nextMaintenance.status]}

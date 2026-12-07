@@ -1,0 +1,22 @@
+.garage-filters {
+  @include flex($justify: space-between, $align: center, $gap: space('3'));
+  flex-wrap: wrap;
+
+  &__search {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  @include down('md') {
+    flex-direction: column;
+    align-items: stretch;
+
+    &__type {
+      overflow-x: auto;
+    }
+
+    &__search {
+      max-width: none;
+    }
+  }
+}
