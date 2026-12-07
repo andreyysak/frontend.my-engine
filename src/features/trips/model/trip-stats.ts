@@ -81,3 +81,27 @@ export const getTripKpis = (trips: Trip[], today: string, firstDay?: number): Kp
     },
   ]
 }
+
+export interface WeeklyDistance {
+  start: string
+  end: string
+  distance: number
+}
+
+export const getWeeklyDistance = (
+  trips: Trip[],
+  today: string,
+  weeks = 12,
+  firstDay = DEFAULT_FIRST_DAY,
+): WeeklyDistance[] => {
+  const current = new Date(`${getWeekStart(today, firstDay)}T00:00:00`)
+
+  return Array.from({ length: weeks }, (_, index) => {
+    const start = new Date(current)
+    start.setDate(start.getDate() - (weeks - 1 - index) * 7)
+    const end = new Date(start)
+    end.setDate(end.getDate() + 6)
+    const range = { start: toIso(start), end: toIso(end) }
+    return { ...range, distance: sumDistance(trips, range.start, range.end) }
+  })
+}

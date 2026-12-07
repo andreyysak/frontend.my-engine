@@ -8,6 +8,7 @@ import {
   TripDetailsModal,
   TripFormModal,
   TripLogTable,
+  TripMileageChart,
   getLocaleFirstDay,
   getTripKpis,
   useTripRecords,
@@ -53,6 +54,7 @@ export const TripsPage = () => {
           ))}
         </div>
       )}
+      {!isLoading && !isError && <TripMileageChart trips={records ?? []} />}
       {isError ? (
         <p className="trips__error">Failed to load trips</p>
       ) : (
