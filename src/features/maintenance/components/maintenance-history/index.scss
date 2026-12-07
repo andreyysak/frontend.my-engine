@@ -1,0 +1,23 @@
+.maintenance-history {
+  transition: opacity $transition-base;
+
+  &--stale {
+    opacity: 0.5;
+  }
+
+  &__works {
+    @include flex($direction: column, $gap: 2px);
+    min-width: 0;
+  }
+
+  &__note {
+    font-size: fs('xs');
+    color: color('text-hint');
+  }
+
+  &__error {
+    margin: 0;
+    font-size: fs('sm');
+    color: color('danger');
+  }
+}

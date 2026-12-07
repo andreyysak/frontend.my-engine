@@ -5,11 +5,11 @@ import { useMonthlyExpenses } from '@/features/analytics/queries/analytics.queri
 import { useAnalyticsStore } from '@/features/analytics/store/analytics.store.ts'
 import {
   formatCompact,
-  formatCurrency,
   formatMonthLong,
   formatMonthShort,
   getExpenseTotal,
 } from '@/features/analytics/utils/format.ts'
+import { formatCurrency } from '@shared/utils/format.ts'
 import { BarChart } from '@shared/components/ui/bar-chart'
 import type { BarChartItem } from '@shared/components/ui/bar-chart'
 import { Card } from '@shared/components/ui/card'

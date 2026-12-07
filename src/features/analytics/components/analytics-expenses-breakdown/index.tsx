@@ -4,7 +4,7 @@ import { EXPENSE_CATEGORIES, EXPENSE_CATEGORY_COLORS, EXPENSE_CATEGORY_LABELS } 
 import { cx } from '@shared/utils/cx'
 import { useMonthlyExpenses } from '@/features/analytics/queries/analytics.queries.ts'
 import { useAnalyticsStore } from '@/features/analytics/store/analytics.store.ts'
-import { formatCurrency } from '@/features/analytics/utils/format.ts'
+import { formatCurrency } from '@shared/utils/format.ts'
 import { Card } from '@shared/components/ui/card'
 import { DonutChart } from '@shared/components/ui/donut-chart'
 import type { DonutChartSegment } from '@shared/components/ui/donut-chart'

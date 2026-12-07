@@ -8,7 +8,7 @@ import { useRecentEvents } from '@/features/analytics/queries/analytics.queries.
 import type { RecentEvent } from '@/features/analytics/services/analytics.services.ts'
 import { RECENT_EVENTS_LIMIT } from '@/features/analytics/services/analytics.services.ts'
 import { useAnalyticsStore } from '@/features/analytics/store/analytics.store.ts'
-import { formatCurrency, formatDate } from '@/features/analytics/utils/format.ts'
+import { formatCurrency, formatShortDate } from '@shared/utils/format.ts'
 import { Card } from '@shared/components/ui/card'
 import { EmptyState } from '@shared/components/ui/empty-state'
 import { ListItem } from '@shared/components/ui/list-item'
@@ -108,7 +108,7 @@ export const AnalyticsRecentEvents = () => {
                 iconColor={view.color}
                 title={view.title}
                 description={description}
-                value={<time dateTime={event.date}>{formatDate(event.date)}</time>}
+                value={<time dateTime={event.date}>{formatShortDate(event.date)}</time>}
               />
             </li>
           )

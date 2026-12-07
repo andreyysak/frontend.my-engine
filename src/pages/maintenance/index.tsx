@@ -1,6 +1,6 @@
 import './index.scss'
 import { CarSelect } from '@/features/cars'
-import { MaintenanceReminders, useMaintenanceCar } from '@/features/maintenance'
+import { MaintenanceHistory, MaintenanceReminders, useMaintenanceCar } from '@/features/maintenance'
 import { PageHeader } from '@shared/components/ui/page-header'
 
 export const MaintenancePage = () => {
@@ -17,6 +17,7 @@ export const MaintenancePage = () => {
         aria-label="Filter by car"
       />
       <MaintenanceReminders carId={carId} />
+      <MaintenanceHistory carId={carId} />
     </section>
   )
 }
