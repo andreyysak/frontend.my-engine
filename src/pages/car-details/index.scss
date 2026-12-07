@@ -1,2 +1,4 @@
 .car-details {
+  @include flex($direction: column, $gap: space('5'));
+  min-width: 0;
 }

@@ -1,0 +1,74 @@
+$car-header-colors: 'blue', 'green', 'orange', 'cyan', 'red', 'gray', 'purple', 'indigo';
+
+.car-header {
+  @include flex($direction: column, $gap: space('3'));
+  min-width: 0;
+
+  &__breadcrumbs {
+    @include flex($align: center, $gap: space('1'));
+    min-width: 0;
+    font-size: fs('sm');
+    color: color('text-hint');
+  }
+
+  &__back {
+    @include focus-ring;
+    flex-shrink: 0;
+    color: color('accent-text');
+    text-decoration: none;
+    border-radius: radius('xs');
+
+    @media (hover: hover) {
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  &__separator {
+    display: inline-flex;
+    font-size: 14px;
+  }
+
+  &__current {
+    @include truncate;
+  }
+
+  &__main {
+    @include flex($align: center, $gap: space('4'));
+    min-width: 0;
+  }
+
+  &__icon {
+    @include center;
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    font-size: 30px;
+    color: color('text-on-accent');
+    border-radius: radius('lg');
+    box-shadow: shadow('sm');
+
+    @each $name in $car-header-colors {
+      &--#{$name} {
+        background: gradient($name);
+      }
+    }
+
+    @include down('sm') {
+      width: 44px;
+      height: 44px;
+      font-size: 24px;
+      border-radius: radius('md');
+    }
+  }
+
+  &__icon-skeleton .skeleton__block {
+    border-radius: radius('lg');
+  }
+
+  &__page-header {
+    flex: 1;
+    min-width: 0;
+  }
+}
