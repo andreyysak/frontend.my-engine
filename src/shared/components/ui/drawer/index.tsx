@@ -2,12 +2,10 @@ import { useEffect, useId, useRef } from 'react'
 import type { KeyboardEvent, ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { cx } from '@shared/utils/cx'
+import { getFocusable } from '@shared/utils/focusable.ts'
 import { IconButton } from '@shared/components/ui/icon-button'
 import { CloseIcon } from '@shared/components/ui/icons'
 import './index.scss'
-
-const FOCUSABLE =
-  'a[href], button:not(:disabled), textarea:not(:disabled), input:not(:disabled), select:not(:disabled), [tabindex]:not([tabindex="-1"])'
 
 type Props = {
   open: boolean
@@ -40,7 +38,7 @@ export const Drawer = ({ open, onClose, title, children, side = 'right', classNa
 
     if (event.key !== 'Tab' || !panelRef.current) return
 
-    const nodes = Array.from(panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE))
+    const nodes = getFocusable(panelRef.current)
     if (nodes.length === 0) {
       event.preventDefault()
       return
