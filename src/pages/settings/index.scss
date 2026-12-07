@@ -1,3 +1,4 @@
 .settings {
+  @include flex($direction: column, $gap: space('4'));
   min-width: 0;
 }

@@ -27,6 +27,7 @@ describe('routing', () => {
     ['/maintenance', 'Maintenance'],
     ['/fuel', 'Fuel'],
     ['/trips', 'Trips'],
+    ['/settings', 'Settings'],
     ['/garage/car-1', 'Toyota Camry 2018'],
   ])('%s renders its page', async (path, heading) => {
     renderApp(path)
