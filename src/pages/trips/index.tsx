@@ -1,7 +1,14 @@
 import './index.scss'
 import { useState } from 'react'
 import { CarSelect } from '@/features/cars'
-import { TripFormModal, TripLogTable, useTripRecords, useTripsCar } from '@/features/trips'
+import {
+  TripDetailsModal,
+  TripFormModal,
+  TripLogTable,
+  useTripRecords,
+  useTripsCar,
+} from '@/features/trips'
+import type { TripRecord } from '@/features/trips'
 import { CoreButton } from '@shared/components/ui/core-button'
 import { PageHeader } from '@shared/components/ui/page-header'
 import { PlusIcon } from '@shared/components/ui/icons.tsx'
@@ -10,6 +17,7 @@ export const TripsPage = () => {
   const { carId, setCarId } = useTripsCar()
   const { data: records, isLoading, isError, isPlaceholderData } = useTripRecords(carId)
   const [isFormOpen, setFormOpen] = useState(false)
+  const [selectedTrip, setSelectedTrip] = useState<TripRecord | null>(null)
 
   return (
     <section className="trips">
@@ -37,8 +45,10 @@ export const TripsPage = () => {
           loading={isLoading}
           stale={isPlaceholderData}
           showCar={carId === 'all'}
+          onSelect={setSelectedTrip}
         />
       )}
+      <TripDetailsModal trip={selectedTrip} onClose={() => setSelectedTrip(null)} />
       <TripFormModal
         open={isFormOpen}
         onClose={() => setFormOpen(false)}

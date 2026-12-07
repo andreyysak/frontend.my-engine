@@ -1,0 +1,11 @@
+.trip-details {
+  @include flex($direction: column, $gap: space('4'));
+
+  &__note {
+    margin: 0;
+    padding: space('3') space('4');
+    font-size: fs('sm');
+    white-space: pre-line;
+    color: color('text');
+  }
+}
