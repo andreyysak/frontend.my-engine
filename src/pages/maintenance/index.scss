@@ -1,4 +1,13 @@
 .maintenance {
   @include flex($direction: column, $gap: space('4'));
   min-width: 0;
+
+  &__car-select {
+    width: 100%;
+    max-width: 320px;
+
+    @include down('md') {
+      max-width: none;
+    }
+  }
 }
