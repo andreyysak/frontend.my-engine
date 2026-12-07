@@ -2,12 +2,23 @@ import './index.scss'
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { useAnalyticsStore } from '@/features/analytics'
-import { getCarTitle, useCar, useDeleteCar, useSelectedCarStore } from '@/features/cars'
+import {
+  OverdueBanner,
+  getCarTitle,
+  useCar,
+  useDeleteCar,
+  useSelectedCarStore,
+} from '@/features/cars'
 import { CarFormModal, CarHeader, CarHeaderSkeleton, CarTabs } from '@/features/garage'
+import {
+  MaintenanceFormModal,
+  MaintenanceHistory,
+  MaintenanceReminders,
+} from '@/features/maintenance'
 import { ConfirmDialog } from '@shared/components/ui/confirm-dialog'
 import { CoreButton } from '@shared/components/ui/core-button'
 import { EmptyState } from '@shared/components/ui/empty-state'
-import { CarIcon } from '@shared/components/ui/icons.tsx'
+import { CarIcon, PlusIcon } from '@shared/components/ui/icons.tsx'
 import { useToast } from '@shared/components/ui/toast/toast-context.ts'
 
 export const CarDetailsPage = () => {
@@ -18,6 +29,7 @@ export const CarDetailsPage = () => {
   const deleteCar = useDeleteCar()
   const [isEditOpen, setEditOpen] = useState(false)
   const [isDeleteOpen, setDeleteOpen] = useState(false)
+  const [isRecordOpen, setRecordOpen] = useState(false)
 
   const handleDelete = () => {
     if (!car) return
@@ -66,7 +78,31 @@ export const CarDetailsPage = () => {
   return (
     <section className="car-details">
       <CarHeader car={car} onEdit={() => setEditOpen(true)} onDelete={() => setDeleteOpen(true)} />
-      <CarTabs car={car} />
+      <OverdueBanner carId={car.id} />
+      <CarTabs
+        car={car}
+        panels={{
+          maintenance: (
+            <div className="car-details__maintenance">
+              <CoreButton
+                className="car-details__add-record"
+                variant="secondary"
+                icon={<PlusIcon />}
+                onClick={() => setRecordOpen(true)}
+              >
+                Add service record
+              </CoreButton>
+              <MaintenanceReminders carId={car.id} title="Reminders" />
+              <MaintenanceHistory carId={car.id} />
+            </div>
+          ),
+        }}
+      />
+      <MaintenanceFormModal
+        open={isRecordOpen}
+        onClose={() => setRecordOpen(false)}
+        carId={car.id}
+      />
       <CarFormModal open={isEditOpen} onClose={() => setEditOpen(false)} car={car} />
       <ConfirmDialog
         open={isDeleteOpen}

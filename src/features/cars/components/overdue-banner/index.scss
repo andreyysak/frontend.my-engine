@@ -1,0 +1,53 @@
+.overdue-banner {
+  @include flex($align: center, $gap: space('3'));
+  @include focus-ring;
+  min-width: 0;
+  padding: space('3') space('4');
+  color: color('text');
+  text-decoration: none;
+  background: color('danger-soft');
+  border: 1px solid color('danger');
+  border-radius: radius('lg');
+  transition: background-color $transition-fast;
+
+  @media (hover: hover) {
+    &:hover {
+      text-decoration: none;
+      background: color('bg-elevated');
+    }
+  }
+
+  &__icon {
+    @include center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+    color: color('text-on-accent');
+    background: gradient('red');
+    border-radius: radius('sm');
+  }
+
+  &__text {
+    @include flex($direction: column, $gap: 2px);
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    font-size: fs('sm');
+    font-weight: fw('semibold');
+  }
+
+  &__list {
+    @include truncate;
+    font-size: fs('xs');
+    color: color('text-hint');
+  }
+
+  &__chevron {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: color('text-hint');
+  }
+}

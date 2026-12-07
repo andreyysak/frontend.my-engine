@@ -1,4 +1,13 @@
 .car-details {
   @include flex($direction: column, $gap: space('5'));
   min-width: 0;
+
+  &__maintenance {
+    @include flex($direction: column, $gap: space('4'));
+    min-width: 0;
+  }
+
+  &__add-record {
+    align-self: flex-start;
+  }
 }

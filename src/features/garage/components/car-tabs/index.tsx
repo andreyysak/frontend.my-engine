@@ -1,5 +1,5 @@
 import './index.scss'
-import type { FC } from 'react'
+import type { FC, ReactNode } from 'react'
 import type { Car } from '@shared/types'
 import { CarSpecs } from '@/features/garage/components/car-specs'
 import type { CarTab } from '@/features/garage/hooks/use-car-tab.ts'
@@ -24,9 +24,10 @@ const PLACEHOLDERS = {
 
 interface Props {
   car: Car
+  panels?: Partial<Record<Exclude<CarTab, 'overview'>, ReactNode>>
 }
 
-export const CarTabs: FC<Props> = ({ car }) => {
+export const CarTabs: FC<Props> = ({ car, panels }) => {
   const { tab, setTab } = useCarTab()
 
   return (
@@ -39,6 +40,8 @@ export const CarTabs: FC<Props> = ({ car }) => {
     >
       {tab === 'overview' ? (
         <CarSpecs car={car} />
+      ) : panels?.[tab] ? (
+        panels[tab]
       ) : (
         <EmptyState
           size="sm"
