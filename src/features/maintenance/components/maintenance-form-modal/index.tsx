@@ -7,11 +7,16 @@ import { MaintenanceForm } from '@/features/maintenance/components/maintenance-f
 import { useMaintenanceForm } from '@/features/maintenance/hooks/use-maintenance-form.ts'
 import {
   createMaintenanceForm,
+  hasIntervalInput,
+  resolveServiceInterval,
   toMaintenancePayload,
 } from '@/features/maintenance/model/maintenance-form.ts'
 import type { MaintenanceFormValues } from '@/features/maintenance/model/maintenance-form.ts'
 import { useAddMaintenance } from '@/features/maintenance/queries/maintenance.mutations.ts'
-import { useMaintenanceHistory } from '@/features/maintenance/queries/maintenance.queries.ts'
+import {
+  useMaintenanceHistory,
+  useReminders,
+} from '@/features/maintenance/queries/maintenance.queries.ts'
 import { CoreButton } from '@shared/components/ui/core-button'
 import { Modal } from '@shared/components/ui/modal'
 import { useToast } from '@shared/components/ui/toast/toast-context.ts'
@@ -28,6 +33,7 @@ const MaintenanceFormModalContent: FC<Omit<Props, 'open'>> = ({ onClose, carId }
   const [today] = useState(() => toIsoDate())
   const { data: cars } = useCars()
   const { data: history } = useMaintenanceHistory('all')
+  const { data: reminders } = useReminders()
   const { mutate, isPending } = useAddMaintenance()
 
   const resolveContext = useCallback(
@@ -49,15 +55,25 @@ const MaintenanceFormModalContent: FC<Omit<Props, 'open'>> = ({ onClose, carId }
     return createMaintenanceForm(car?.id ?? '', today, car?.mileage)
   }, resolveContext)
 
+  const currentInterval = reminders?.find(
+    (reminder) => reminder.carId === form.values.carId && reminder.type === form.values.type,
+  )?.interval
+
   const handleSubmit = (values: MaintenanceFormValues) => {
     if (isPending) return
-    mutate(toMaintenancePayload(values), {
-      onSuccess: (record) => {
-        toast.success(`${MAINTENANCE_TYPE_LABELS[record.items[0].type]} saved`)
-        onClose()
+    mutate(
+      {
+        data: toMaintenancePayload(values),
+        interval: hasIntervalInput(values) ? resolveServiceInterval(values, currentInterval) : null,
       },
-      onError: () => toast.error('Could not save the record. Try again'),
-    })
+      {
+        onSuccess: (record) => {
+          toast.success(`${MAINTENANCE_TYPE_LABELS[record.items[0].type]} saved`)
+          onClose()
+        },
+        onError: () => toast.error('Could not save the record. Try again'),
+      },
+    )
   }
 
   return (
@@ -83,6 +99,7 @@ const MaintenanceFormModalContent: FC<Omit<Props, 'open'>> = ({ onClose, carId }
         id={formId}
         form={form}
         today={today}
+        currentInterval={currentInterval}
         onSubmit={handleSubmit}
         disabled={isPending}
       />

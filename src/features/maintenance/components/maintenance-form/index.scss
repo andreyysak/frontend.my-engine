@@ -15,6 +15,26 @@
     }
   }
 
+  &__legend {
+    margin-bottom: space('3');
+    padding: 0;
+    font-size: fs('xs');
+    font-weight: fw('semibold');
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: color('text-hint');
+  }
+
+  &__preview {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: space('3') space('4');
+    font-size: fs('sm');
+    color: color('accent-text');
+    background: color('accent-soft');
+    border-radius: radius('md');
+  }
+
   &__field {
     min-width: 0;
 

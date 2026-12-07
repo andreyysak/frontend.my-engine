@@ -2,6 +2,7 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import type { Car, Maintenance } from '@shared/types'
 import { getCars } from '@api/car'
 import { getMaintenance } from '@api/maintenance'
+import { getReminders } from '@api/reminder'
 
 export interface MaintenanceRecord extends Maintenance {
   car: Car
@@ -22,6 +23,17 @@ const getMaintenanceHistory = async (carId: string | 'all'): Promise<Maintenance
   )
 
   return lists.flat().sort((a, b) => b.date.localeCompare(a.date) || b.odometer - a.odometer)
+}
+
+export const remindersKeys = {
+  all: ['reminders'] as const,
+}
+
+export const useReminders = () => {
+  return useQuery({
+    queryKey: remindersKeys.all,
+    queryFn: () => getReminders(),
+  })
 }
 
 export const useMaintenanceHistory = (carId: string | 'all') => {

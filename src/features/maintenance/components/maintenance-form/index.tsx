@@ -1,11 +1,16 @@
 import './index.scss'
 import type { FC, FormEvent } from 'react'
-import type { MaintenanceType } from '@shared/types'
+import type { MaintenanceType, ServiceInterval } from '@shared/types'
 import { MAINTENANCE_TYPE_LABELS } from '@shared/types'
 import { CarSelect } from '@/features/cars'
 import type { MaintenanceFormState } from '@/features/maintenance/hooks/use-maintenance-form.ts'
 import type { MaintenanceFormValues } from '@/features/maintenance/model/maintenance-form.ts'
-import { MAX_NOTE_LENGTH } from '@/features/maintenance/model/maintenance-form.ts'
+import {
+  MAX_NOTE_LENGTH,
+  getNextServicePreview,
+  resolveServiceInterval,
+} from '@/features/maintenance/model/maintenance-form.ts'
+import { formatDate, formatNumber } from '@shared/utils/format.ts'
 import { CoreInput } from '@shared/components/ui/core-input'
 import { DatePicker } from '@shared/components/ui/date-picker'
 import { FormField } from '@shared/components/ui/form-field'
@@ -21,12 +26,27 @@ interface Props {
   id: string
   form: MaintenanceFormState
   today: string
+  currentInterval?: ServiceInterval
   onSubmit: (values: MaintenanceFormValues) => void
   disabled?: boolean
 }
 
-export const MaintenanceForm: FC<Props> = ({ id, form, today, onSubmit, disabled = false }) => {
+export const MaintenanceForm: FC<Props> = ({
+  id,
+  form,
+  today,
+  currentInterval,
+  onSubmit,
+  disabled = false,
+}) => {
   const { values, errors, setField, submit } = form
+
+  const interval = resolveServiceInterval(values, currentInterval)
+  const preview = getNextServicePreview(values, interval)
+  const previewParts = [
+    preview?.odometer !== undefined && `at ${formatNumber(preview.odometer)} km`,
+    preview?.date && `by ${formatDate(preview.date)}`,
+  ].filter(Boolean)
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -119,6 +139,51 @@ export const MaintenanceForm: FC<Props> = ({ id, form, today, onSubmit, disabled
             />
           )}
         </FormField>
+      </fieldset>
+      <fieldset className="maintenance-form__section" disabled={disabled}>
+        <legend className="maintenance-form__legend">Next service</legend>
+        <FormField
+          className="maintenance-form__field"
+          label="Every"
+          error={errors.intervalDistance}
+          hint={currentInterval ? 'Empty fields keep the current interval' : undefined}
+        >
+          {(control) => (
+            <CoreInput
+              {...control}
+              type="number"
+              inputMode="numeric"
+              min={1}
+              suffix="km"
+              placeholder={currentInterval?.distance ? String(currentInterval.distance) : '10000'}
+              value={values.intervalDistance}
+              onChange={(event) => setField('intervalDistance', event.target.value)}
+            />
+          )}
+        </FormField>
+        <FormField
+          className="maintenance-form__field"
+          label="Or every"
+          error={errors.intervalMonths}
+        >
+          {(control) => (
+            <CoreInput
+              {...control}
+              type="number"
+              inputMode="numeric"
+              min={1}
+              suffix="months"
+              placeholder={currentInterval?.months ? String(currentInterval.months) : '12'}
+              value={values.intervalMonths}
+              onChange={(event) => setField('intervalMonths', event.target.value)}
+            />
+          )}
+        </FormField>
+        <p className="maintenance-form__preview" aria-live="polite">
+          {previewParts.length > 0
+            ? `Next service ${previewParts.join(' or ')}${previewParts.length > 1 ? ', whichever comes first' : ''}`
+            : 'Set a distance and/or time interval to get a reminder'}
+        </p>
       </fieldset>
     </form>
   )
