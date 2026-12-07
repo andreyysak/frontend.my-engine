@@ -1,8 +1,10 @@
 import { useId } from 'react'
 import type { FC } from 'react'
-import { useAddCar } from '@/features/cars'
+import type { Car } from '@shared/types'
+import { getCarTitle, useAddCar, useUpdateCar } from '@/features/cars'
 import { CarForm } from '@/features/garage/components/car-form'
 import { useCarForm } from '@/features/garage/hooks/use-car-form.ts'
+import { EMPTY_CAR_FORM, fromCar } from '@/features/garage/model/car-form.ts'
 import type { CarPayload } from '@/features/garage/model/car-form.ts'
 import { CoreButton } from '@shared/components/ui/core-button'
 import { Modal } from '@shared/components/ui/modal'
@@ -11,22 +13,41 @@ import { useToast } from '@shared/components/ui/toast/toast-context.ts'
 interface Props {
   open: boolean
   onClose: () => void
+  car?: Car | null
 }
 
-const CarFormModalContent: FC<Omit<Props, 'open'>> = ({ onClose }) => {
+const CarFormModalContent: FC<Omit<Props, 'open'>> = ({ onClose, car }) => {
   const formId = useId()
-  const form = useCarForm()
+  const form = useCarForm(car ? fromCar(car) : EMPTY_CAR_FORM)
   const toast = useToast()
-  const { mutate, isPending } = useAddCar()
+  const addCar = useAddCar()
+  const updateCar = useUpdateCar()
+  const isPending = addCar.isPending || updateCar.isPending
+  const onError = () => toast.error('Could not save the car. Try again')
 
   const handleSubmit = (payload: CarPayload) => {
     if (isPending) return
-    mutate(payload, {
-      onSuccess: (car) => {
-        toast.success(`${car.brand} ${car.model} added to the garage`)
+
+    if (car) {
+      updateCar.mutate(
+        { id: car.id, data: payload },
+        {
+          onSuccess: () => {
+            toast.success('Changes saved')
+            onClose()
+          },
+          onError,
+        },
+      )
+      return
+    }
+
+    addCar.mutate(payload, {
+      onSuccess: (created) => {
+        toast.success(`${created.brand} ${created.model} added to the garage`)
         onClose()
       },
-      onError: () => toast.error('Could not save the car. Try again'),
+      onError,
     })
   }
 
@@ -36,7 +57,7 @@ const CarFormModalContent: FC<Omit<Props, 'open'>> = ({ onClose }) => {
       onClose={isPending ? () => undefined : onClose}
       closeOnOverlay={!isPending}
       size="lg"
-      title="Add car"
+      title={car ? `Edit ${getCarTitle(car)}` : 'Add car'}
       description="Fields marked with * are required"
       footer={
         <>
@@ -54,7 +75,7 @@ const CarFormModalContent: FC<Omit<Props, 'open'>> = ({ onClose }) => {
   )
 }
 
-export const CarFormModal: FC<Props> = ({ open, onClose }) => {
+export const CarFormModal: FC<Props> = ({ open, onClose, car }) => {
   if (!open) return null
-  return <CarFormModalContent onClose={onClose} />
+  return <CarFormModalContent key={car?.id ?? 'new'} onClose={onClose} car={car} />
 }

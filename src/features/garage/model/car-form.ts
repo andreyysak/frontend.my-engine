@@ -82,31 +82,27 @@ export const fromCar = (car: Car): CarFormValues => ({
 export const toCarPayload = (values: CarFormValues): CarPayload => {
   const { powertrain } = values
   const vin = values.vin.trim().toUpperCase()
-  const payload: CarPayload = {
+  return {
     type: values.type,
     brand: values.brand.trim(),
     model: values.model.trim(),
     year: Number(values.year),
     mileage: Number(values.mileage),
+    vin: vin || undefined,
     engine: {
       powertrain,
       power: toOptionalNumber(values.power),
       volume: hasCombustionEngine(powertrain) ? toOptionalNumber(values.volume) : undefined,
     },
+    battery: hasTractionBattery(powertrain)
+      ? {
+          capacity: toOptionalNumber(values.batteryCapacity),
+          range: toOptionalNumber(values.batteryRange),
+        }
+      : undefined,
     transmission: {
       gearbox: values.gearbox,
       drive: hasDriveChoice(values.type) ? values.drive : 'rwd',
     },
   }
-
-  if (vin) payload.vin = vin
-
-  if (hasTractionBattery(powertrain)) {
-    payload.battery = {
-      capacity: toOptionalNumber(values.batteryCapacity),
-      range: toOptionalNumber(values.batteryRange),
-    }
-  }
-
-  return payload
 }

@@ -1,9 +1,10 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
-import { getCars } from '@api/car'
+import { getCarById, getCars } from '@api/car'
 import { getRemindersDue } from '@/features/cars/services/reminders-due.service.ts'
 
 export const carsKeys = {
   all: ['cars'] as const,
+  byId: (id: string) => ['cars', id] as const,
 }
 
 export const remindersDueKeys = {
@@ -15,6 +16,13 @@ export const useCars = () => {
   return useQuery({
     queryKey: carsKeys.all,
     queryFn: getCars,
+  })
+}
+
+export const useCar = (id: string) => {
+  return useQuery({
+    queryKey: carsKeys.byId(id),
+    queryFn: () => getCarById(id),
   })
 }
 

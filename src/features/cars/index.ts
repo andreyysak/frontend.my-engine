@@ -1,4 +1,10 @@
-export { useCars, useRemindersDue, carsKeys, remindersDueKeys } from './queries/cars.queries.ts'
+export {
+  useCar,
+  useCars,
+  useRemindersDue,
+  carsKeys,
+  remindersDueKeys,
+} from './queries/cars.queries.ts'
 export { useAddCar, useUpdateCar, useDeleteCar } from './queries/cars.mutations.ts'
 export type { CarReminderDue } from './services/reminders-due.service.ts'
 export { useSelectedCarStore } from './store/selected-car.store.ts'
