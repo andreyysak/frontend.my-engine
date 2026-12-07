@@ -2,6 +2,7 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { FuelPage } from '@/pages/fuel'
+import { useSettingsStore } from '@shared/store/settings.store.ts'
 import { renderWithProviders } from '../utils/render.tsx'
 
 beforeEach(() => {
@@ -34,6 +35,15 @@ describe('fuel form', () => {
     expect(within(form).getByLabelText(/Date/)).toHaveValue('2026-12-07')
     expect(number(/Odometer/)).toHaveValue(84200)
     expect(within(form).getByRole('checkbox', { name: /Full tank/ })).toBeChecked()
+  })
+
+  it('shows the selected currency in the money fields', async () => {
+    useSettingsStore.setState({ currency: 'USD' })
+    const form = await openForm()
+
+    expect(within(form).getByText('$/L')).toBeInTheDocument()
+    expect(within(form).getByText('$')).toBeInTheDocument()
+    expect(within(form).queryByText(/₴/)).not.toBeInTheDocument()
   })
 
   it('recalculates the total from liters and price, and the price from the total', async () => {

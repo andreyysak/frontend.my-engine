@@ -10,7 +10,7 @@ import {
   getNextServicePreview,
   resolveServiceInterval,
 } from '@/features/maintenance/model/maintenance-form.ts'
-import { formatDate, formatDistance } from '@shared/utils/format.ts'
+import { formatDate, formatDistance, getCurrencySymbol } from '@shared/utils/format.ts'
 import { CoreInput } from '@shared/components/ui/core-input'
 import { DatePicker } from '@shared/components/ui/date-picker'
 import { FormField } from '@shared/components/ui/form-field'
@@ -116,7 +116,7 @@ export const MaintenanceForm: FC<Props> = ({
               type="number"
               inputMode="decimal"
               min={0}
-              suffix="₴"
+              suffix={getCurrencySymbol()}
               value={values.cost}
               onChange={(event) => setField('cost', event.target.value)}
             />

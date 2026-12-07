@@ -12,6 +12,7 @@ import { DatePicker } from '@shared/components/ui/date-picker'
 import { FormField } from '@shared/components/ui/form-field'
 import { SegmentedControl } from '@shared/components/ui/segmented-control'
 import { Select } from '@shared/components/ui/select'
+import { getCurrencySymbol } from '@shared/utils/format.ts'
 
 interface Props {
   id: string
@@ -29,6 +30,7 @@ export const FuelForm: FC<Props> = ({ id, form, cars, today, onSubmit, disabled 
   const fuels = getFuels(car)
   const isRefuel = values.kind === 'refuel'
   const unit = isRefuel ? 'L' : 'kWh'
+  const currency = getCurrencySymbol()
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -116,7 +118,7 @@ export const FuelForm: FC<Props> = ({ id, form, cars, today, onSubmit, disabled 
               inputMode="decimal"
               min={0}
               step="0.01"
-              suffix={`₴/${unit}`}
+              suffix={`${currency}/${unit}`}
               value={values.unitPrice}
               onChange={(event) => setField('unitPrice', event.target.value)}
             />
@@ -135,7 +137,7 @@ export const FuelForm: FC<Props> = ({ id, form, cars, today, onSubmit, disabled 
               inputMode="decimal"
               min={0}
               step="0.01"
-              suffix="₴"
+              suffix={currency}
               value={values.total}
               onChange={(event) => setField('total', event.target.value)}
             />
