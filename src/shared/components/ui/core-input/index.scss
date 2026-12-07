@@ -125,14 +125,14 @@
     }
 
     &:focus-within {
-      color: color('danger');
+      color: color('danger-text');
       border-color: color('danger');
       box-shadow: 0 0 0 3px color('danger-soft');
     }
   }
 
   &--error &__message {
-    color: color('danger');
+    color: color('danger-text');
   }
 
   &--disabled &__control {

@@ -11,7 +11,7 @@
 
   &__required {
     margin-left: space('1');
-    color: color('danger');
+    color: color('danger-text');
   }
 
   &__message {
@@ -23,6 +23,6 @@
   }
 
   &--error &__message {
-    color: color('danger');
+    color: color('danger-text');
   }
 }

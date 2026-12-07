@@ -118,7 +118,7 @@
   }
 
   &--danger {
-    color: color('danger');
+    color: color('danger-text');
     background: color('danger-soft');
 
     &:hover:not(:disabled) {

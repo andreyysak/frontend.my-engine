@@ -57,7 +57,7 @@
     }
 
     &--danger {
-      color: color('danger');
+      color: color('danger-text');
 
       &:hover:not(:disabled),
       &:focus-visible {
