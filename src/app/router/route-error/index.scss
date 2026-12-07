@@ -1,0 +1,28 @@
+.route-error {
+  @include flex($direction: column, $justify: center, $align: center);
+  min-height: 100%;
+  padding: space('8') space('4');
+  text-align: center;
+
+  &--full {
+    height: 100%;
+  }
+
+  &__message {
+    display: block;
+    max-width: 480px;
+    margin: space('3') auto 0;
+    padding: space('2') space('3');
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: fs('xs');
+    word-break: break-word;
+    color: color('danger');
+    background: color('danger-soft');
+    border-radius: radius('sm');
+  }
+
+  &__actions {
+    @include flex($justify: center, $gap: space('3'));
+    flex-wrap: wrap;
+  }
+}
