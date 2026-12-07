@@ -1,0 +1,102 @@
+import type { FuelLog, Kpi, RefuelLog } from '@shared/types'
+
+const round = (value: number, digits: number) => {
+  const factor = 10 ** digits
+  return Math.round(value * factor) / factor
+}
+
+const isRefuel = (log: FuelLog): log is RefuelLog => log.kind === 'refuel'
+
+export const getAverageConsumption = (logs: FuelLog[]) => {
+  const byCar = new Map<string, RefuelLog[]>()
+  logs.filter(isRefuel).forEach((log) => {
+    byCar.set(log.carId, [...(byCar.get(log.carId) ?? []), log])
+  })
+
+  let liters = 0
+  let distance = 0
+
+  byCar.forEach((carLogs) => {
+    const sorted = [...carLogs].sort((a, b) => a.odometer - b.odometer)
+    let lastFull: RefuelLog | null = null
+    let pending = 0
+
+    sorted.forEach((log) => {
+      if (!lastFull) {
+        if (log.isFullTank) lastFull = log
+        return
+      }
+      pending += log.liters
+      if (log.isFullTank) {
+        const segment = log.odometer - lastFull.odometer
+        if (segment > 0) {
+          liters += pending
+          distance += segment
+        }
+        lastFull = log
+        pending = 0
+      }
+    })
+  })
+
+  return distance > 0 ? (liters / distance) * 100 : null
+}
+
+export const getMonthCost = (logs: FuelLog[], today: string) => {
+  const month = today.slice(0, 7)
+  return logs
+    .filter((log) => log.date.startsWith(month))
+    .reduce((sum, log) => sum + log.totalCost, 0)
+}
+
+export const getAveragePricePerLiter = (logs: FuelLog[]) => {
+  const refuels = logs.filter(isRefuel)
+  const liters = refuels.reduce((sum, log) => sum + log.liters, 0)
+  if (liters === 0) return null
+  const cost = refuels.reduce((sum, log) => sum + log.liters * log.pricePerLiter, 0)
+  return cost / liters
+}
+
+export const getFuelKpis = (logs: FuelLog[], today: string): Kpi[] => {
+  const consumption = getAverageConsumption(logs)
+  const price = getAveragePricePerLiter(logs)
+
+  const kpis: (Kpi | null)[] = [
+    consumption === null
+      ? null
+      : {
+          id: 'fuel-consumption',
+          title: 'Average consumption',
+          iconKey: 'gauge',
+          value: round(consumption, 1),
+          unit: 'L/100 km',
+          color: 'green',
+          change: 0,
+          goodDirection: 'down',
+        },
+    {
+      id: 'fuel-month-cost',
+      title: 'Spent on fuel this month',
+      iconKey: 'wallet',
+      value: round(getMonthCost(logs, today), 0),
+      unit: '₴',
+      color: 'orange',
+      change: 0,
+      goodDirection: 'down',
+    },
+    price === null
+      ? null
+      : {
+          id: 'fuel-price',
+          title: 'Average price per liter',
+          iconKey: 'coins',
+          value: round(price, 2),
+          unit: '₴/L',
+          color: 'purple',
+          change: 0,
+          goodDirection: 'down',
+        },
+  ]
+
+  return kpis.filter((kpi): kpi is Kpi => kpi !== null)
+}

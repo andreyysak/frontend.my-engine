@@ -1,10 +1,14 @@
 import './index.scss'
 import { useMemo, useState } from 'react'
+import { toIsoDate } from '@shared/utils/format.ts'
+import { cx } from '@shared/utils/cx'
+import { AnalyticsKpi } from '@/features/analytics'
 import {
   FuelFilters,
   FuelFormModal,
   FuelLogTable,
   filterByRange,
+  getFuelKpis,
   useFuelFilters,
   useFuelRecords,
 } from '@/features/fuel'
@@ -18,6 +22,7 @@ export const FuelPage = () => {
   const [isFormOpen, setFormOpen] = useState(false)
   const { data, isLoading, isError, isPlaceholderData } = useFuelRecords(filters.carId)
   const records = useMemo(() => filterByRange(data ?? [], filters.range), [data, filters.range])
+  const kpis = useMemo(() => getFuelKpis(records, toIsoDate()), [records])
 
   return (
     <section className="fuel">
@@ -31,6 +36,13 @@ export const FuelPage = () => {
         }
       />
       <FuelFilters filters={filters} />
+      {!isLoading && !isError && records.length > 0 && (
+        <div className={cx('fuel__stats', isPlaceholderData && 'fuel__stats--stale')}>
+          {kpis.map((kpi) => (
+            <AnalyticsKpi key={kpi.id} data={kpi} />
+          ))}
+        </div>
+      )}
       {isError ? (
         <p className="fuel__error">Failed to load the fuel log</p>
       ) : (

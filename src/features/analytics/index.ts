@@ -5,3 +5,4 @@ export { AnalyticsExpensesChart } from './components/analytics-expenses-chart/in
 export { AnalyticsExpensesBreakdown } from './components/analytics-expenses-breakdown/index.tsx'
 export { AnalyticsRecentEvents } from './components/analytics-recent-events/index.tsx'
 export { useAnalyticsStore } from './store/analytics.store.ts'
+export { AnalyticsKpi } from './components/analytics-kpi/index.tsx'
