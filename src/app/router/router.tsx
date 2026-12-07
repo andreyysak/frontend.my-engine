@@ -1,4 +1,5 @@
 import { createBrowserRouter } from 'react-router'
+import type { RouteObject } from 'react-router'
 import { MainLayout } from '@/app/layouts/main-layout'
 import { AnalyticsPage } from '@/pages/analytics'
 import { NotFoundPage } from '@/pages/not-found'
@@ -12,7 +13,7 @@ import { AuthLayout } from '@/app/layouts/auth-layout'
 import { LoginPage } from '@/pages/login'
 import { RouteError } from '@/app/router/route-error'
 
-export const router = createBrowserRouter([
+export const routes: RouteObject[] = [
   {
     path: '/',
     element: <MainLayout />,
@@ -47,4 +48,6 @@ export const router = createBrowserRouter([
       },
     ],
   },
-])
+]
+
+export const router = createBrowserRouter(routes)

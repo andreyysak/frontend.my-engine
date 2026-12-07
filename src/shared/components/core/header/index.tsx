@@ -7,6 +7,7 @@ import {
   MaintenanceIcon,
   GarageIcon,
   MenuIcon,
+  RoadIcon,
   SearchIcon,
   SettingsIcon,
 } from '@shared/components/ui/icons.tsx'
@@ -24,6 +25,7 @@ type NavItem = {
 
 const NAV_ITEMS: NavItem[] = [
   { to: '/fuel', label: 'Fuel', icon: <FuelIcon /> },
+  { to: '/trips', label: 'Trips', icon: <RoadIcon /> },
   { to: '/maintenance', label: 'Maintenance', icon: <MaintenanceIcon /> },
   { to: '/garage', label: 'Garage', icon: <GarageIcon /> },
 ]
