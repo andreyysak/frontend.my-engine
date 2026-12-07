@@ -105,8 +105,8 @@ $chip-variants: (
 
   &--selected {
     color: color('text-on-accent');
-    background: color('accent');
-    border-color: color('accent');
+    background: color('accent-fill');
+    border-color: color('accent-fill');
   }
 
   &--disabled {

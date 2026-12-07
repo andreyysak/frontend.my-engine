@@ -81,7 +81,7 @@
 
   &--primary {
     color: color('text-on-accent');
-    background: color('accent');
+    background: color('accent-fill');
 
     &:hover:not(:disabled) {
       background: color('accent-hover');
