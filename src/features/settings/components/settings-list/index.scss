@@ -1,0 +1,27 @@
+.settings-list {
+  @include flex($direction: column, $gap: space('5'));
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+
+  &__profile {
+    @include flex($direction: column, $align: center, $gap: space('3'));
+    padding: space('4') 0;
+    text-align: center;
+  }
+
+  &__profile-text {
+    @include flex($direction: column, $gap: space('1'));
+  }
+
+  &__name {
+    font-size: fs('xl');
+    font-weight: fw('semibold');
+    color: color('text');
+  }
+
+  &__hint {
+    font-size: fs('sm');
+    color: color('text-hint');
+  }
+}
