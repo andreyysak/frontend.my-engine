@@ -18,6 +18,16 @@
     }
   }
 
+  &__charts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: space('4');
+
+    @include down('lg') {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
   &__error {
     margin: 0;
     font-size: fs('sm');

@@ -7,14 +7,20 @@ const round = (value: number, digits: number) => {
 
 const isRefuel = (log: FuelLog): log is RefuelLog => log.kind === 'refuel'
 
-export const getAverageConsumption = (logs: FuelLog[]) => {
+export interface ConsumptionSegment {
+  log: RefuelLog
+  liters: number
+  distance: number
+  consumption: number
+}
+
+export const getConsumptionSegments = (logs: FuelLog[]): ConsumptionSegment[] => {
   const byCar = new Map<string, RefuelLog[]>()
   logs.filter(isRefuel).forEach((log) => {
     byCar.set(log.carId, [...(byCar.get(log.carId) ?? []), log])
   })
 
-  let liters = 0
-  let distance = 0
+  const segments: ConsumptionSegment[] = []
 
   byCar.forEach((carLogs) => {
     const sorted = [...carLogs].sort((a, b) => a.odometer - b.odometer)
@@ -28,10 +34,9 @@ export const getAverageConsumption = (logs: FuelLog[]) => {
       }
       pending += log.liters
       if (log.isFullTank) {
-        const segment = log.odometer - lastFull.odometer
-        if (segment > 0) {
-          liters += pending
-          distance += segment
+        const distance = log.odometer - lastFull.odometer
+        if (distance > 0) {
+          segments.push({ log, liters: pending, distance, consumption: (pending / distance) * 100 })
         }
         lastFull = log
         pending = 0
@@ -39,6 +44,15 @@ export const getAverageConsumption = (logs: FuelLog[]) => {
     })
   })
 
+  return segments.sort(
+    (a, b) => a.log.date.localeCompare(b.log.date) || a.log.odometer - b.log.odometer,
+  )
+}
+
+export const getAverageConsumption = (logs: FuelLog[]) => {
+  const segments = getConsumptionSegments(logs)
+  const liters = segments.reduce((sum, segment) => sum + segment.liters, 0)
+  const distance = segments.reduce((sum, segment) => sum + segment.distance, 0)
   return distance > 0 ? (liters / distance) * 100 : null
 }
 

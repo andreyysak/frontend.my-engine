@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import type { PaletteColor } from '@shared/types'
+import { getNiceStep } from '@shared/utils/chart-scale.ts'
 import { cx } from '@shared/utils/cx'
 import './index.scss'
 
@@ -21,15 +22,6 @@ type Props = {
   compactCount?: number
   className?: string
   'aria-label'?: string
-}
-
-const STEP_MULTIPLIERS = [1, 2, 2.5, 5, 10]
-
-const getNiceStep = (max: number, ticks: number) => {
-  if (max <= 0) return 1
-  const raw = max / ticks
-  const power = 10 ** Math.floor(Math.log10(raw))
-  return STEP_MULTIPLIERS.map((multiplier) => multiplier * power).find((step) => step >= raw) ?? raw
 }
 
 const defaultFormat = (value: number) => value.toLocaleString('uk-UA')

@@ -4,6 +4,7 @@ import { toIsoDate } from '@shared/utils/format.ts'
 import { cx } from '@shared/utils/cx'
 import { AnalyticsKpi } from '@/features/analytics'
 import {
+  FuelConsumptionChart,
   FuelFilters,
   FuelFormModal,
   FuelLogTable,
@@ -41,6 +42,11 @@ export const FuelPage = () => {
           {kpis.map((kpi) => (
             <AnalyticsKpi key={kpi.id} data={kpi} />
           ))}
+        </div>
+      )}
+      {!isLoading && !isError && records.length > 0 && (
+        <div className="fuel__charts">
+          <FuelConsumptionChart records={records} />
         </div>
       )}
       {isError ? (

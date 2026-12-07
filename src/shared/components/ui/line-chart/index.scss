@@ -1,0 +1,204 @@
+$line-chart-colors: 'blue', 'green', 'orange', 'cyan', 'red', 'gray', 'purple', 'indigo';
+$line-chart-label-height: 24px;
+
+.line-chart {
+  display: flex;
+  gap: space('2');
+  min-width: 0;
+
+  &__axis {
+    @include flex($direction: column, $justify: space-between);
+    flex-shrink: 0;
+    height: var(--line-chart-height);
+    margin-top: -0.5em;
+    margin-bottom: calc(#{$line-chart-label-height} - 0.5em);
+    font-size: fs('xs');
+    line-height: 1;
+    text-align: right;
+    color: color('text-hint');
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__tick {
+    white-space: nowrap;
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+    padding: 0 space('2');
+  }
+
+  &__plot {
+    position: relative;
+    height: var(--line-chart-height);
+  }
+
+  &__grid {
+    @include flex($direction: column, $justify: space-between);
+    position: absolute;
+    inset: 0 calc(-1 * #{space('2')});
+    pointer-events: none;
+  }
+
+  &__line {
+    height: 1px;
+    background: color('divider');
+  }
+
+  &__svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  &__path {
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+
+  &__area {
+    opacity: 0.12;
+  }
+
+  @each $name in $line-chart-colors {
+    &--#{$name} &__path {
+      stroke: color($name);
+    }
+
+    &--#{$name} &__area {
+      fill: color($name);
+    }
+
+    &--#{$name} &__point::after {
+      border-color: color($name);
+    }
+  }
+
+  &__points {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__point {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    outline: none;
+    transform: translate(-50%, 50%);
+    cursor: default;
+
+    &::after {
+      position: absolute;
+      inset: 7px;
+      content: '';
+      background: color('bg-secondary');
+      border: 2px solid;
+      border-radius: 50%;
+      transition: transform $transition-fast;
+    }
+
+    &:hover::after,
+    &:focus-visible::after {
+      transform: scale(1.4);
+    }
+
+    &:focus-visible::after {
+      outline: 2px solid color('accent-text');
+      outline-offset: 2px;
+    }
+  }
+
+  &__tooltip {
+    @include flex($direction: column, $align: center, $gap: 2px);
+    position: absolute;
+    bottom: calc(100% + #{space('1')});
+    left: 50%;
+    z-index: 1;
+    padding: space('2') space('3');
+    white-space: nowrap;
+    background: color('bg-elevated');
+    border: 1px solid color('border');
+    border-radius: radius('sm');
+    box-shadow: shadow('md');
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 4px);
+    transition:
+      opacity $transition-fast,
+      transform $transition-fast,
+      visibility $transition-fast;
+    pointer-events: none;
+  }
+
+  &__point:hover &__tooltip,
+  &__point:focus-visible &__tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+
+  &__point--first &__tooltip {
+    left: 0;
+    transform: translate(0, 4px);
+  }
+
+  &__point--first:hover &__tooltip,
+  &__point--first:focus-visible &__tooltip {
+    transform: translate(0, 0);
+  }
+
+  &__point--last &__tooltip {
+    right: 0;
+    left: auto;
+    transform: translate(0, 4px);
+  }
+
+  &__point--last:hover &__tooltip,
+  &__point--last:focus-visible &__tooltip {
+    transform: translate(0, 0);
+  }
+
+  &__tooltip-label {
+    font-size: fs('xs');
+    color: color('text-hint');
+  }
+
+  &__tooltip-value {
+    font-size: fs('sm');
+    font-weight: fw('semibold');
+    color: color('text');
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__labels {
+    position: relative;
+    height: $line-chart-label-height;
+  }
+
+  &__label {
+    position: absolute;
+    top: 0;
+    padding-top: space('2');
+    font-size: fs('xs');
+    line-height: 1;
+    white-space: nowrap;
+    color: color('text-hint');
+    transform: translateX(-50%);
+
+    &--first {
+      transform: none;
+    }
+
+    &--last {
+      transform: translateX(-100%);
+    }
+  }
+}
