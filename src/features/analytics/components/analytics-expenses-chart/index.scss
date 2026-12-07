@@ -1,0 +1,13 @@
+.analytics-expenses-chart {
+  transition: opacity $transition-base;
+
+  &--stale {
+    opacity: 0.5;
+  }
+
+  &__error {
+    margin: 0;
+    font-size: fs('sm');
+    color: color('danger');
+  }
+}

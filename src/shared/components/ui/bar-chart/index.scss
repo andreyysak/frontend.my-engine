@@ -1,0 +1,179 @@
+$bar-chart-colors: 'blue', 'green', 'orange', 'cyan', 'red', 'gray', 'purple', 'indigo';
+$bar-chart-label-height: 24px;
+
+.bar-chart {
+  display: flex;
+  gap: space('2');
+  min-width: 0;
+
+  &__axis {
+    @include flex($direction: column, $justify: space-between);
+    flex-shrink: 0;
+    height: var(--bar-chart-height);
+    margin-top: -0.5em;
+    margin-bottom: calc(#{$bar-chart-label-height} - 0.5em);
+    font-size: fs('xs');
+    line-height: 1;
+    text-align: right;
+    color: color('text-hint');
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__tick {
+    white-space: nowrap;
+  }
+
+  &__plot {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__grid {
+    @include flex($direction: column, $justify: space-between);
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--bar-chart-height);
+    pointer-events: none;
+  }
+
+  &__line {
+    height: 1px;
+    background: color('divider');
+  }
+
+  &__bars {
+    position: relative;
+    display: flex;
+    gap: space('2');
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__column {
+    @include flex($direction: column, $align: center);
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    outline: none;
+    cursor: default;
+
+    @include down('sm') {
+      &--secondary {
+        display: none;
+      }
+    }
+  }
+
+  &__track {
+    @include flex($direction: column, $justify: flex-end, $align: center);
+    position: relative;
+    width: 100%;
+    height: var(--bar-chart-height);
+  }
+
+  &__bar {
+    width: 100%;
+    max-width: 32px;
+    min-height: 2px;
+    border-radius: radius('xs') radius('xs') 2px 2px;
+    opacity: 0.55;
+    transition:
+      height 0.4s ease,
+      opacity $transition-fast;
+  }
+
+  &__column--active &__bar,
+  &__column:hover &__bar,
+  &__column:focus-visible &__bar {
+    opacity: 1;
+  }
+
+  &__column:focus-visible &__bar {
+    outline: 2px solid color('accent-text');
+    outline-offset: 2px;
+  }
+
+  @each $name in $bar-chart-colors {
+    &--#{$name} &__bar {
+      background: gradient($name);
+    }
+  }
+
+  &__label {
+    @include truncate;
+    max-width: 100%;
+    height: $bar-chart-label-height;
+    padding-top: space('2');
+    font-size: fs('xs');
+    line-height: 1;
+    color: color('text-hint');
+  }
+
+  &__column--active &__label {
+    color: color('text');
+  }
+
+  &__tooltip {
+    @include flex($direction: column, $align: center, $gap: 2px);
+    position: absolute;
+    bottom: calc(100% + #{space('2')});
+    left: 50%;
+    z-index: 1;
+    padding: space('2') space('3');
+    white-space: nowrap;
+    background: color('bg-elevated');
+    border: 1px solid color('border');
+    border-radius: radius('sm');
+    box-shadow: shadow('md');
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 4px);
+    transition:
+      opacity $transition-fast,
+      transform $transition-fast,
+      visibility $transition-fast;
+    pointer-events: none;
+  }
+
+  &__column:hover &__tooltip,
+  &__column:focus-visible &__tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+
+  &__column:first-child &__tooltip {
+    left: 0;
+    transform: translate(0, 4px);
+  }
+
+  &__column:first-child:hover &__tooltip,
+  &__column:first-child:focus-visible &__tooltip {
+    transform: translate(0, 0);
+  }
+
+  &__column:last-child &__tooltip {
+    right: 0;
+    left: auto;
+    transform: translate(0, 4px);
+  }
+
+  &__column:last-child:hover &__tooltip,
+  &__column:last-child:focus-visible &__tooltip {
+    transform: translate(0, 0);
+  }
+
+  &__tooltip-label {
+    font-size: fs('xs');
+    color: color('text-hint');
+  }
+
+  &__tooltip-value {
+    font-size: fs('sm');
+    font-weight: fw('semibold');
+    color: color('text');
+    font-variant-numeric: tabular-nums;
+  }
+}

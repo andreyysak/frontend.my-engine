@@ -1,5 +1,6 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { getKpis } from '@api/kpi'
+import { getMonthlyExpenses } from '@api/expense'
 import { getUpcomingMaintenance } from '@/features/analytics/services/analytics.services.ts'
 
 export const analyticsKeys = {
@@ -10,6 +11,11 @@ export const analyticsKeys = {
 export const upcomingMaintenanceKeys = {
   all: ['upcoming-maintenance'] as const,
   byCar: (carId: string | 'all') => ['upcoming-maintenance', carId] as const,
+}
+
+export const expensesKeys = {
+  all: ['expenses'] as const,
+  byCar: (carId: string | 'all') => ['expenses', carId] as const,
 }
 
 export const useAnalytics = (carId: string | 'all') => {
@@ -24,6 +30,14 @@ export const useUpcomingMaintenance = (carId: string | 'all') => {
   return useQuery({
     queryKey: upcomingMaintenanceKeys.byCar(carId),
     queryFn: () => getUpcomingMaintenance(carId),
+    placeholderData: keepPreviousData,
+  })
+}
+
+export const useMonthlyExpenses = (carId: string | 'all') => {
+  return useQuery({
+    queryKey: expensesKeys.byCar(carId),
+    queryFn: () => getMonthlyExpenses(carId),
     placeholderData: keepPreviousData,
   })
 }
