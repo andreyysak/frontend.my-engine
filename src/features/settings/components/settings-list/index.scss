@@ -21,11 +21,7 @@
   }
 
   &__currency {
-    width: 200px;
-
-    @include down('sm') {
-      width: 150px;
-    }
+    width: 120px;
   }
 
   &__hint {

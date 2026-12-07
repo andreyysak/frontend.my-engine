@@ -25,12 +25,14 @@ interface Props {
 export const GarageFilters: FC<Props> = ({ filters, onTypeChange, onQueryChange }) => {
   return (
     <div className="garage-filters">
-      <SegmentedControl
-        className="garage-filters__type"
-        options={TYPE_OPTIONS}
-        value={filters.type}
-        onChange={onTypeChange}
-      />
+      <div className="garage-filters__type-scroll">
+        <SegmentedControl
+          className="garage-filters__type"
+          options={TYPE_OPTIONS}
+          value={filters.type}
+          onChange={onTypeChange}
+        />
+      </div>
       <CoreInput
         className="garage-filters__search"
         type="search"

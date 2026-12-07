@@ -3,6 +3,7 @@ import type { FC } from 'react'
 import type { Currency, DistanceUnit, VolumeUnit } from '@shared/types'
 import { CURRENCY_LABELS, DISTANCE_UNIT_LABELS, VOLUME_UNIT_LABELS } from '@shared/types'
 import { useSettingsStore } from '@shared/store/settings.store.ts'
+import { CURRENCY_SYMBOLS } from '@shared/utils/units.ts'
 import { Avatar } from '@shared/components/ui/avatar'
 import { SegmentedControl } from '@shared/components/ui/segmented-control'
 import { Select } from '@shared/components/ui/select'
@@ -31,7 +32,7 @@ const VOLUME_OPTIONS = (Object.keys(VOLUME_UNIT_LABELS) as VolumeUnit[]).map((va
 
 const CURRENCY_OPTIONS = (Object.keys(CURRENCY_LABELS) as Currency[]).map((value) => ({
   value,
-  label: CURRENCY_LABELS[value],
+  label: `${value}, ${CURRENCY_SYMBOLS[value]}`,
 }))
 
 const PROFILE_NAME = 'Andriy Sak'
@@ -111,6 +112,7 @@ export const SettingsList: FC = () => {
           icon={<CoinsIcon />}
           iconColor="purple"
           title="Currency"
+          description={CURRENCY_LABELS[settings.currency]}
           trailing={
             <Select
               className="settings-list__currency"

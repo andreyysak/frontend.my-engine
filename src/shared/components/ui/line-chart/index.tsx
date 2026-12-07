@@ -85,13 +85,13 @@ export const LineChart = ({
             <path className="line-chart__path" d={path} vectorEffect="non-scaling-stroke" />
           </svg>
           <ul className="line-chart__points" aria-label={ariaLabel}>
-            {points.map((point, index) => (
+            {points.map((point) => (
               <li
                 key={point.key}
                 className={cx(
                   'line-chart__point',
-                  index === 0 && 'line-chart__point--first',
-                  index === points.length - 1 && index > 0 && 'line-chart__point--last',
+                  point.x < 40 && 'line-chart__point--first',
+                  point.x > 60 && 'line-chart__point--last',
                 )}
                 style={{ left: `${point.x}%`, bottom: `${point.y}%` }}
                 tabIndex={0}

@@ -25,14 +25,16 @@ export const FuelFilters: FC<Props> = ({ filters }) => {
         onChange={filters.setCarId}
         aria-label="Filter by car"
       />
-      <SegmentedControl
-        className="fuel-filters__period"
-        size="sm"
-        options={PERIOD_OPTIONS}
-        value={filters.period}
-        onChange={filters.setPeriod}
-        aria-label="Period"
-      />
+      <div className="fuel-filters__period-scroll">
+        <SegmentedControl
+          className="fuel-filters__period"
+          size="sm"
+          options={PERIOD_OPTIONS}
+          value={filters.period}
+          onChange={filters.setPeriod}
+          aria-label="Period"
+        />
+      </div>
       {filters.period === 'custom' && (
         <div className="fuel-filters__range">
           <DatePicker

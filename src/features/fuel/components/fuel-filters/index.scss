@@ -16,19 +16,35 @@
 
   @include down('md') {
     flex-direction: column;
+    flex-wrap: nowrap;
     align-items: stretch;
 
     &__car {
       width: 100%;
     }
 
-    &__period {
+    &__period-scroll {
+      min-width: 0;
       overflow-x: auto;
+    }
+
+    &__period {
+      width: max-content;
     }
 
     &__range {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+
+    @include down('sm') {
+      &__range {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      &__dash {
+        display: none;
+      }
     }
   }
 }
