@@ -1,0 +1,33 @@
+.analytics-expenses-breakdown {
+  transition: opacity $transition-base;
+
+  &--stale {
+    opacity: 0.5;
+  }
+
+  &__loading {
+    @include flex($align: center, $gap: space('6'));
+
+    > :last-child {
+      flex: 1;
+    }
+  }
+
+  &__total {
+    font-size: fs('md');
+    font-weight: fw('bold');
+    color: color('text');
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__caption {
+    font-size: fs('xs');
+    color: color('text-hint');
+  }
+
+  &__error {
+    margin: 0;
+    font-size: fs('sm');
+    color: color('danger');
+  }
+}
