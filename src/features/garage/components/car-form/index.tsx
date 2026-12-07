@@ -10,6 +10,7 @@ import {
   hasTractionBattery,
 } from '@shared/types'
 import { hasDriveChoice } from '@/features/garage/model/car-form.ts'
+import type { CarPayload } from '@/features/garage/model/car-form.ts'
 import type { CarFormState } from '@/features/garage/hooks/use-car-form.ts'
 import { CoreInput } from '@shared/components/ui/core-input'
 import { FormField } from '@shared/components/ui/form-field'
@@ -30,16 +31,16 @@ const VIN_LENGTH = 17
 interface Props {
   id: string
   form: CarFormState
-  onSubmit: () => void
+  onSubmit: (payload: CarPayload) => void
   disabled?: boolean
 }
 
 export const CarForm: FC<Props> = ({ id, form, onSubmit, disabled = false }) => {
-  const { values, setField } = form
+  const { values, errors, setField, submit } = form
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    onSubmit()
+    submit(onSubmit)
   }
 
   return (
@@ -55,7 +56,7 @@ export const CarForm: FC<Props> = ({ id, form, onSubmit, disabled = false }) => 
             />
           )}
         </FormField>
-        <FormField className="car-form__field" label="Brand" required>
+        <FormField className="car-form__field" label="Brand" required error={errors.brand}>
           {(control) => (
             <CoreInput
               {...control}
@@ -66,7 +67,7 @@ export const CarForm: FC<Props> = ({ id, form, onSubmit, disabled = false }) => 
             />
           )}
         </FormField>
-        <FormField className="car-form__field" label="Model" required>
+        <FormField className="car-form__field" label="Model" required error={errors.model}>
           {(control) => (
             <CoreInput
               {...control}
@@ -77,7 +78,7 @@ export const CarForm: FC<Props> = ({ id, form, onSubmit, disabled = false }) => 
             />
           )}
         </FormField>
-        <FormField className="car-form__field" label="Year" required>
+        <FormField className="car-form__field" label="Year" required error={errors.year}>
           {(control) => (
             <CoreInput
               {...control}
@@ -91,7 +92,7 @@ export const CarForm: FC<Props> = ({ id, form, onSubmit, disabled = false }) => 
             />
           )}
         </FormField>
-        <FormField className="car-form__field" label="Mileage" required>
+        <FormField className="car-form__field" label="Mileage" required error={errors.mileage}>
           {(control) => (
             <CoreInput
               {...control}
@@ -118,7 +119,7 @@ export const CarForm: FC<Props> = ({ id, form, onSubmit, disabled = false }) => 
             />
           )}
         </FormField>
-        <FormField className="car-form__field" label="Power">
+        <FormField className="car-form__field" label="Power" error={errors.power}>
           {(control) => (
             <CoreInput
               {...control}
@@ -132,7 +133,7 @@ export const CarForm: FC<Props> = ({ id, form, onSubmit, disabled = false }) => 
           )}
         </FormField>
         {hasCombustionEngine(values.powertrain) && (
-          <FormField className="car-form__field" label="Engine volume">
+          <FormField className="car-form__field" label="Engine volume" error={errors.volume}>
             {(control) => (
               <CoreInput
                 {...control}
@@ -149,7 +150,11 @@ export const CarForm: FC<Props> = ({ id, form, onSubmit, disabled = false }) => 
         )}
         {hasTractionBattery(values.powertrain) && (
           <>
-            <FormField className="car-form__field" label="Battery capacity">
+            <FormField
+              className="car-form__field"
+              label="Battery capacity"
+              error={errors.batteryCapacity}
+            >
               {(control) => (
                 <CoreInput
                   {...control}
@@ -162,7 +167,11 @@ export const CarForm: FC<Props> = ({ id, form, onSubmit, disabled = false }) => 
                 />
               )}
             </FormField>
-            <FormField className="car-form__field" label="Electric range">
+            <FormField
+              className="car-form__field"
+              label="Electric range"
+              error={errors.batteryRange}
+            >
               {(control) => (
                 <CoreInput
                   {...control}
@@ -202,6 +211,7 @@ export const CarForm: FC<Props> = ({ id, form, onSubmit, disabled = false }) => 
         <FormField
           className="car-form__field car-form__field--wide"
           label="VIN"
+          error={errors.vin}
           hint={`${VIN_LENGTH} characters, optional`}
         >
           {(control) => (
