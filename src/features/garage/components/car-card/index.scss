@@ -54,6 +54,7 @@ $car-card-colors: 'blue', 'green', 'orange', 'cyan', 'red', 'gray', 'purple', 'i
 
   &__bottom {
     @include flex($justify: space-between, $align: center, $gap: space('3'));
+    margin-top: space('4');
     min-width: 0;
   }
 
