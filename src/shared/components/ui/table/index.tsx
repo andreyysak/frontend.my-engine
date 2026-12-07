@@ -52,7 +52,7 @@ export const Table = <T,>({
   return (
     <div className={cx('table', className)}>
       <div className="table__scroll">
-        <table className="table__element">
+        <table className="table__element" aria-busy={loading || undefined}>
           {caption && <caption className="table__caption">{caption}</caption>}
           <thead>
             <tr>
