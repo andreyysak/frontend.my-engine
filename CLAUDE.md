@@ -27,7 +27,7 @@ Tickets and task descriptions live in Jira (project "MyEngine", issue keys `SCRU
 - Claude's tasks, **only when explicitly requested**:
   - Build the SCSS design system (Telegram-style design system and color palette, **excluding** Liquid Glass).
   - Later: custom components.
-  - Later: writing tests (no test runner is configured yet).
+  - Writing tests.
 
 ## Commands
 
@@ -36,12 +36,11 @@ Tickets and task descriptions live in Jira (project "MyEngine", issue keys `SCRU
 - `npm run lint` — ESLint over the repo (`lint:fix` to auto-fix)
 - `npm run format` / `npm run format:check` — Prettier write / check
 - `npm run preview` — serve the production build
-
-No test script exists yet.
+- `npm test` — all Vitest tests once (`test:watch`, `test:unit`, `test:integration`, `test:ui`, `test:coverage`)
 
 ## Tests and git
 
-Planned test levels: **unit, integration, ui, e2e** (no runner chosen or installed yet). Test files are committed; test outputs (`coverage`, `test-results`, `playwright-report`, `blob-report`, `.vitest`, screenshot actual/diff) are gitignored.
+Test levels: **unit, integration, ui, e2e**. Unit, integration and ui run on **Vitest** (jsdom, React Testing Library, `@testing-library/user-event`, jest-dom matchers) with `vitest.config.ts` merged over `vite.config.ts`, so aliases and SCSS handling are shared (CSS is not processed in tests). Tests live in `tests/<level>/**/*.test.{ts,tsx}`, import `describe` / `it` / `expect` / `vi` from `vitest` explicitly (no globals); `tests/setup.ts` adds jest-dom and cleanup; `tsconfig.test.json` type-checks `src` and the tests as part of `tsc -b`. Test files are committed; test outputs (`coverage`, `test-results`, `playwright-report`, `blob-report`, `.vitest`, screenshot actual/diff) are gitignored.
 
 Commits and PR descriptions must not carry any Claude attribution: no `Co-Authored-By: Claude ...` trailer, no "Generated with Claude Code" line. Commit messages follow the existing style (`feat: ...`, `fix: ...`, `chore: ...`, `refactor: ...`).
 
