@@ -80,10 +80,20 @@
       svg {
         font-size: 20px;
       }
+
+      @include down('lg') {
+        padding: space('2');
+      }
     }
 
-    @include down('lg') {
+    @include down('md') {
       display: none;
+    }
+  }
+
+  &__nav-label {
+    @include down('lg') {
+      @include visually-hidden;
     }
   }
 
@@ -124,7 +134,7 @@
       }
     }
 
-    @include down('lg') {
+    @include down('md') {
       display: none;
     }
   }
@@ -132,7 +142,7 @@
   &__burger.icon-button {
     display: none;
 
-    @include down('lg') {
+    @include down('md') {
       display: inline-flex;
     }
   }

@@ -30,7 +30,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/garage', label: 'Garage', icon: <GarageIcon /> },
 ]
 
-const DESKTOP_QUERY = '(min-width: 1024px)'
+const DESKTOP_QUERY = '(min-width: 768px)'
 
 export const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -57,9 +57,9 @@ export const Header = () => {
 
       <nav className="header__navigation" aria-label="Main">
         {NAV_ITEMS.map((item) => (
-          <NavLink key={item.to} to={item.to}>
+          <NavLink key={item.to} to={item.to} title={item.label}>
             {item.icon}
-            {item.label}
+            <span className="header__nav-label">{item.label}</span>
           </NavLink>
         ))}
       </nav>

@@ -74,3 +74,19 @@ test('desktop shows the header navigation without the burger', async ({ page, is
   await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Open menu' })).toBeHidden()
 })
+
+test.describe('tablet header', () => {
+  test.use({ viewport: { width: 900, height: 800 } })
+
+  test('shows icon-only navigation without the burger', async ({ page }) => {
+    await page.goto('/garage')
+    const nav = page.getByRole('navigation', { name: 'Main' })
+
+    await expect(nav).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Open menu' })).toBeHidden()
+    const label = await nav.getByText('Fuel').boundingBox()
+    expect(label?.width).toBeLessThanOrEqual(1)
+    await nav.getByRole('link', { name: 'Fuel' }).click()
+    await expect(page.getByRole('heading', { name: 'Fuel', level: 1 })).toBeVisible()
+  })
+})
