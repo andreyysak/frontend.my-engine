@@ -5,6 +5,7 @@ import type {
   ReminderStatus,
   StatusVariant,
 } from '@shared/types'
+import { addMonths, parseLocalDate, toLocalIso } from '@shared/utils/dates.ts'
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -24,12 +25,6 @@ export const REMINDER_STATUS_LABELS: Record<ReminderStatus, string> = {
   ok: 'OK',
   soon: 'Soon',
   overdue: 'Overdue',
-}
-
-const addMonths = (date: Date, months: number) => {
-  const result = new Date(date)
-  result.setMonth(result.getMonth() + months)
-  return result
 }
 
 export const getLastMaintenance = (
@@ -98,10 +93,11 @@ export const getReminderDue = (
   }
 
   if (months) {
-    const start = new Date(last.date)
+    const start = parseLocalDate(last.date)
     const dueDate = addMonths(start, months)
-    due.nextDueDate = dueDate.toISOString().slice(0, 10)
-    due.remainingDays = Math.ceil((dueDate.getTime() - today.getTime()) / DAY_MS)
+    due.nextDueDate = toLocalIso(dueDate)
+    const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate())
+    due.remainingDays = Math.round((dueDate.getTime() - todayStart.getTime()) / DAY_MS)
     ratios.push((today.getTime() - start.getTime()) / (dueDate.getTime() - start.getTime()))
   }
 

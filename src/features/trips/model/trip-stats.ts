@@ -1,5 +1,6 @@
 import type { DistanceUnit, Kpi, Trip } from '@shared/types'
 import { DISTANCE_UNIT_SHORT, toDistance } from '@shared/utils/units.ts'
+import { toLocalIso } from '@shared/utils/dates.ts'
 
 const DEFAULT_FIRST_DAY = 1
 
@@ -18,14 +19,11 @@ export const getLocaleFirstDay = (locale: string) => {
   }
 }
 
-const toIso = (date: Date) =>
-  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
-
 export const getWeekStart = (today: string, firstDay = DEFAULT_FIRST_DAY) => {
   const date = new Date(`${today}T00:00:00`)
   const shift = (date.getDay() - firstDay + 7) % 7
   date.setDate(date.getDate() - shift)
-  return toIso(date)
+  return toLocalIso(date)
 }
 
 export const getMonthStart = (today: string) => `${today.slice(0, 7)}-01`
@@ -108,7 +106,7 @@ export const getWeeklyDistance = (
     start.setDate(start.getDate() - (weeks - 1 - index) * 7)
     const end = new Date(start)
     end.setDate(end.getDate() + 6)
-    const range = { start: toIso(start), end: toIso(end) }
+    const range = { start: toLocalIso(start), end: toLocalIso(end) }
     return { ...range, distance: sumDistance(trips, range.start, range.end) }
   })
 }

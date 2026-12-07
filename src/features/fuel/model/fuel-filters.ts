@@ -1,3 +1,5 @@
+import { addMonths, parseLocalDate, toLocalIso } from '@shared/utils/dates.ts'
+
 export type FuelPeriod = 'all' | 'month' | 'quarter' | 'year' | 'custom'
 
 export const FUEL_PERIODS: FuelPeriod[] = ['all', 'month', 'quarter', 'year', 'custom']
@@ -17,9 +19,6 @@ export interface DateRange {
   to?: string
 }
 
-const toIso = (date: Date) =>
-  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
-
 export const isFuelPeriod = (value: string | null): value is FuelPeriod =>
   value !== null && (FUEL_PERIODS as string[]).includes(value)
 
@@ -31,12 +30,12 @@ export const getPeriodRange = (
   if (period === 'all') return {}
   if (period === 'custom') return { from: custom.from || undefined, to: custom.to || undefined }
 
-  const start = new Date(`${today}T00:00:00`)
   const months = PERIOD_MONTHS[period]
-  if (months) start.setMonth(start.getMonth() - months)
-  else start.setDate(start.getDate() - 30)
+  const start = parseLocalDate(today)
+  const from = months ? addMonths(start, -months) : start
+  if (!months) from.setDate(from.getDate() - 30)
 
-  return { from: toIso(start), to: today }
+  return { from: toLocalIso(from), to: today }
 }
 
 export const isInRange = (date: string, { from, to }: DateRange) =>

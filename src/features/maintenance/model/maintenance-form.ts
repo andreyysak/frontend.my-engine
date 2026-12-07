@@ -1,4 +1,5 @@
 import type { Maintenance, MaintenanceType, ServiceInterval } from '@shared/types'
+import { addMonths, parseLocalDate, toLocalIso } from '@shared/utils/dates.ts'
 
 export interface MaintenanceFormValues {
   carId: string
@@ -133,9 +134,7 @@ export const getNextServicePreview = (
   }
 
   if (interval.months && !isBlank(values.date)) {
-    const date = new Date(`${values.date}T00:00:00`)
-    date.setMonth(date.getMonth() + interval.months)
-    preview.date = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+    preview.date = toLocalIso(addMonths(parseLocalDate(values.date), interval.months))
   }
 
   return preview.odometer !== undefined || preview.date !== undefined ? preview : null
