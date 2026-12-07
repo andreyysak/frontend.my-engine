@@ -1,0 +1,35 @@
+.maintenance-reminders {
+  transition: opacity $transition-base;
+
+  &--stale {
+    opacity: 0.5;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: space('8');
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include down('lg') {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__item {
+    padding: space('3') 0;
+    border-top: 1px solid color('divider');
+  }
+
+  &__loading {
+    @include flex($direction: column, $gap: space('4'));
+  }
+
+  &__error {
+    margin: 0;
+    font-size: fs('sm');
+    color: color('danger');
+  }
+}
