@@ -36,7 +36,8 @@ Tickets and task descriptions live in Jira (project "MyEngine", issue keys `SCRU
 - `npm run lint` — ESLint over the repo (`lint:fix` to auto-fix)
 - `npm run format` / `npm run format:check` — Prettier write / check
 - `npm run preview` — serve the production build
-- `npm test` — all Vitest tests once (`test:watch`, `test:unit`, `test:integration`, `test:ui`, `test:coverage`)
+- `npm test` — every level: Vitest (unit, integration, ui) and then Playwright e2e
+- `npm run test:unit` / `test:integration` / `test:ui` — one Vitest level; `test:watch` — Vitest watch mode; `test:coverage` — Vitest with v8 coverage (`src/**`, without mocks, `main.tsx` and barrel `index.ts`)
 - `npm run test:e2e` — Playwright e2e (`test:e2e:ui` for the UI mode); one file or test: `npx vitest run <path> -t "<name>"`, `npx playwright test <path> -g "<name>"`
 
 ## Tests and git
