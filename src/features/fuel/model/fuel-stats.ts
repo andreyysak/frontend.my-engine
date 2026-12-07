@@ -24,14 +24,15 @@ export interface ConsumptionSegment {
 }
 
 export const getConsumptionSegments = (logs: FuelLog[]): ConsumptionSegment[] => {
-  const byCar = new Map<string, RefuelLog[]>()
+  const groups = new Map<string, RefuelLog[]>()
   logs.filter(isRefuel).forEach((log) => {
-    byCar.set(log.carId, [...(byCar.get(log.carId) ?? []), log])
+    const key = `${log.carId}:${log.fuel}`
+    groups.set(key, [...(groups.get(key) ?? []), log])
   })
 
   const segments: ConsumptionSegment[] = []
 
-  byCar.forEach((carLogs) => {
+  groups.forEach((carLogs) => {
     const sorted = [...carLogs].sort((a, b) => a.odometer - b.odometer)
     let lastFull: RefuelLog | null = null
     let pending = 0
