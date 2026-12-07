@@ -6,4 +6,6 @@ export interface Trip {
   distance: number
   from: string
   to: string
+  duration?: number
+  note?: string
 }

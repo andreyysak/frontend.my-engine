@@ -1,0 +1,18 @@
+.trip-log-table {
+  transition: opacity $transition-base;
+
+  &--stale {
+    opacity: 0.5;
+  }
+
+  &__route {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: space('1') space('2');
+  }
+
+  &__arrow {
+    color: color('text-hint');
+  }
+}

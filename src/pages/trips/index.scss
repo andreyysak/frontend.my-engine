@@ -1,2 +1,18 @@
 .trips {
+  @include flex($direction: column, $gap: space('4'));
+  min-width: 0;
+
+  &__car-select {
+    width: 240px;
+
+    @include down('md') {
+      width: 100%;
+    }
+  }
+
+  &__error {
+    margin: 0;
+    font-size: fs('sm');
+    color: color('danger');
+  }
 }
