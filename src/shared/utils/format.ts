@@ -74,8 +74,9 @@ export const toIsoDate = (date: Date = new Date()) => {
 }
 
 export const formatDuration = (minutes: number) => {
-  const hours = Math.floor(minutes / 60)
-  const rest = Math.round(minutes % 60)
+  const total = Math.max(0, Math.round(minutes))
+  const hours = Math.floor(total / 60)
+  const rest = total % 60
   if (hours === 0) return `${rest} min`
   return rest === 0 ? `${hours} h` : `${hours} h ${rest} min`
 }

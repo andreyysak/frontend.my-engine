@@ -1,6 +1,8 @@
 import { defineConfig, mergeConfig } from 'vitest/config'
 import viteConfig from './vite.config.ts'
 
+process.env.TZ = 'Europe/Kyiv'
+
 export default mergeConfig(
   viteConfig,
   defineConfig({
