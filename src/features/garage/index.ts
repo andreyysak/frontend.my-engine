@@ -3,3 +3,7 @@ export { GarageGrid, GarageGridSkeleton } from './components/garage-grid/index.t
 export { GarageFilters } from './components/garage-filters/index.tsx'
 export { useGarageFilters } from './hooks/use-garage-filters.ts'
 export { filterCars } from './utils/filter-cars.ts'
+export { CarForm } from './components/car-form/index.tsx'
+export { useCarForm } from './hooks/use-car-form.ts'
+export { EMPTY_CAR_FORM, fromCar, toCarPayload } from './model/car-form.ts'
+export type { CarFormValues, CarPayload } from './model/car-form.ts'
