@@ -1,10 +1,15 @@
 import './index.scss'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import { cx } from '@shared/utils/cx'
+import { toIsoDate } from '@shared/utils/format.ts'
+import { AnalyticsKpi } from '@/features/analytics'
 import { CarSelect } from '@/features/cars'
 import {
   TripDetailsModal,
   TripFormModal,
   TripLogTable,
+  getLocaleFirstDay,
+  getTripKpis,
   useTripRecords,
   useTripsCar,
 } from '@/features/trips'
@@ -16,6 +21,10 @@ import { PlusIcon } from '@shared/components/ui/icons.tsx'
 export const TripsPage = () => {
   const { carId, setCarId } = useTripsCar()
   const { data: records, isLoading, isError, isPlaceholderData } = useTripRecords(carId)
+  const kpis = useMemo(
+    () => getTripKpis(records ?? [], toIsoDate(), getLocaleFirstDay('uk-UA')),
+    [records],
+  )
   const [isFormOpen, setFormOpen] = useState(false)
   const [selectedTrip, setSelectedTrip] = useState<TripRecord | null>(null)
 
@@ -37,6 +46,13 @@ export const TripsPage = () => {
         onChange={setCarId}
         aria-label="Filter by car"
       />
+      {!isLoading && !isError && (
+        <div className={cx('trips__stats', isPlaceholderData && 'trips__stats--stale')}>
+          {kpis.map((kpi) => (
+            <AnalyticsKpi key={kpi.id} data={kpi} />
+          ))}
+        </div>
+      )}
       {isError ? (
         <p className="trips__error">Failed to load trips</p>
       ) : (
