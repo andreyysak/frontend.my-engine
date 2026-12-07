@@ -68,9 +68,10 @@ export const getAverageConsumption = (logs: FuelLog[]) => {
 
 export const getMonthCost = (logs: FuelLog[], today: string) => {
   const month = today.slice(0, 7)
-  return logs
+  const total = logs
     .filter((log) => log.date.startsWith(month))
     .reduce((sum, log) => sum + log.totalCost, 0)
+  return round(total, 2)
 }
 
 export const getAveragePricePerLiter = (logs: FuelLog[]) => {

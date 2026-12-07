@@ -4,6 +4,7 @@ import { EXPENSE_CATEGORIES, EXPENSE_CATEGORY_COLORS, EXPENSE_CATEGORY_LABELS } 
 import { cx } from '@shared/utils/cx'
 import { useMonthlyExpenses } from '@/features/analytics/queries/analytics.queries.ts'
 import { useAnalyticsStore } from '@/features/analytics/store/analytics.store.ts'
+import { getCategoryTotals } from '@/features/analytics/utils/format.ts'
 import { formatCurrency } from '@shared/utils/format.ts'
 import { Card } from '@shared/components/ui/card'
 import { DonutChart } from '@shared/components/ui/donut-chart'
@@ -26,16 +27,15 @@ export const AnalyticsExpensesBreakdown = () => {
     refetch,
   } = useMonthlyExpenses(carId)
 
-  const segments = useMemo<DonutChartSegment[]>(
-    () =>
-      EXPENSE_CATEGORIES.map((category) => ({
-        key: category,
-        label: EXPENSE_CATEGORY_LABELS[category],
-        color: EXPENSE_CATEGORY_COLORS[category],
-        value: (expenses ?? []).reduce((sum, expense) => sum + expense[category], 0),
-      })),
-    [expenses],
-  )
+  const segments = useMemo<DonutChartSegment[]>(() => {
+    const totals = getCategoryTotals(expenses ?? [])
+    return EXPENSE_CATEGORIES.map((category) => ({
+      key: category,
+      label: EXPENSE_CATEGORY_LABELS[category],
+      color: EXPENSE_CATEGORY_COLORS[category],
+      value: totals[category],
+    }))
+  }, [expenses])
 
   const total = segments.reduce((sum, segment) => sum + segment.value, 0)
 
