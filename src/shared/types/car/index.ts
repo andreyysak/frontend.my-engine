@@ -17,6 +17,11 @@ export interface CarTransmission {
   drive: DriveType
 }
 
+export interface CarBattery {
+  capacity?: number
+  range?: number
+}
+
 export interface CarDimensions {
   length?: number
   width?: number
@@ -31,10 +36,17 @@ export interface Car {
   model: string
   year: number
   mileage: number
+  vin?: string
   engine: CarEngine
+  battery?: CarBattery
   transmission: CarTransmission
   dimensions?: CarDimensions
 }
+
+export const hasCombustionEngine = (powertrain: PowertrainType) => powertrain !== 'electric'
+
+export const hasTractionBattery = (powertrain: PowertrainType) =>
+  powertrain === 'electric' || powertrain === 'phev'
 
 export const CAR_TYPE_LABELS: Record<CarType, string> = {
   car: 'Car',

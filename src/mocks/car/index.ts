@@ -8,7 +8,8 @@ export const cars: Car[] = [
     model: 'Camry',
     year: 2018,
     mileage: 84200,
-    engine: { powertrain: 'gasoline', volume: 2.5 },
+    vin: 'JTNB11HK103456789',
+    engine: { powertrain: 'gasoline', volume: 2.5, power: 181 },
     transmission: { gearbox: 'automatic', drive: 'fwd' },
   },
   {
@@ -18,7 +19,9 @@ export const cars: Car[] = [
     model: 'Model 3',
     year: 2021,
     mileage: 42750,
-    engine: { powertrain: 'electric' },
+    vin: '5YJ3E7EA1MF123456',
+    engine: { powertrain: 'electric', power: 283 },
+    battery: { capacity: 60, range: 491 },
     transmission: { gearbox: 'automatic', drive: 'rwd' },
   },
 ]
