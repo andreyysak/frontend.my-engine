@@ -2,6 +2,7 @@ import './index.scss'
 import { useMemo, useState } from 'react'
 import { cx } from '@shared/utils/cx'
 import { toIsoDate } from '@shared/utils/format.ts'
+import { useSettingsStore } from '@shared/store/settings.store.ts'
 import { AnalyticsKpi } from '@/features/analytics'
 import { CarSelect } from '@/features/cars'
 import {
@@ -22,9 +23,10 @@ import { PlusIcon } from '@shared/components/ui/icons.tsx'
 export const TripsPage = () => {
   const { carId, setCarId } = useTripsCar()
   const { data: records, isLoading, isError, isPlaceholderData } = useTripRecords(carId)
+  const distanceUnit = useSettingsStore((state) => state.distanceUnit)
   const kpis = useMemo(
-    () => getTripKpis(records ?? [], toIsoDate(), getLocaleFirstDay('uk-UA')),
-    [records],
+    () => getTripKpis(records ?? [], toIsoDate(), getLocaleFirstDay('uk-UA'), distanceUnit),
+    [records, distanceUnit],
   )
   const [isFormOpen, setFormOpen] = useState(false)
   const [selectedTrip, setSelectedTrip] = useState<TripRecord | null>(null)

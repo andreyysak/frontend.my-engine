@@ -1,4 +1,5 @@
 import './index.scss'
+import { convertDistance, formatNumber, getDistanceUnit } from '@shared/utils/format.ts'
 import type { FC } from 'react'
 import { Link } from 'react-router'
 import type { Car } from '@shared/types'
@@ -42,8 +43,8 @@ export const CarCard: FC<Props> = ({ car, nextMaintenance, remindersLoading = fa
         </div>
         <div className="car-card__bottom">
           <span className="car-card__mileage">
-            {car.mileage.toLocaleString('uk-UA')}
-            <span className="car-card__unit">km</span>
+            {formatNumber(convertDistance(car.mileage))}
+            <span className="car-card__unit">{getDistanceUnit()}</span>
           </span>
           {remindersLoading ? null : nextMaintenance ? (
             <Badge

@@ -1,6 +1,6 @@
 import './index.scss'
 import type { FC } from 'react'
-import { formatDate, formatDuration, formatNumber } from '@shared/utils/format.ts'
+import { formatDate, formatDistance, formatDuration, formatSpeed } from '@shared/utils/format.ts'
 import { getCarTitle } from '@/features/cars'
 import type { TripRecord } from '@/features/trips/queries/trips.queries.ts'
 import { CoreButton } from '@shared/components/ui/core-button'
@@ -8,7 +8,7 @@ import { ListGroup, ListItem } from '@shared/components/ui/list-item'
 import { Modal } from '@shared/components/ui/modal'
 
 const getAverageSpeed = (trip: TripRecord) =>
-  trip.duration ? `${formatNumber(trip.distance / (trip.duration / 60))} km/h` : '—'
+  trip.duration ? formatSpeed(trip.distance / (trip.duration / 60)) : '—'
 
 interface Props {
   trip: TripRecord | null
@@ -38,10 +38,10 @@ export const TripDetailsModal: FC<Props> = ({ trip, onClose }) => {
             to={`/garage/${trip.car.id}`}
             chevron
           />
-          <ListItem title="Distance" value={`${formatNumber(trip.distance)} km`} />
+          <ListItem title="Distance" value={formatDistance(trip.distance)} />
           <ListItem title="Duration" value={trip.duration ? formatDuration(trip.duration) : '—'} />
           <ListItem title="Average speed" value={getAverageSpeed(trip)} />
-          <ListItem title="Odometer" value={`${formatNumber(trip.odometer)} km`} />
+          <ListItem title="Odometer" value={formatDistance(trip.odometer)} />
         </ListGroup>
         {trip.note && (
           <ListGroup title="Note">

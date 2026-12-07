@@ -1,7 +1,13 @@
 import { useMemo } from 'react'
 import type { FC } from 'react'
 import type { Trip } from '@shared/types'
-import { formatNumber, formatShortDate, toIsoDate } from '@shared/utils/format.ts'
+import {
+  convertDistance,
+  formatNumber,
+  formatShortDate,
+  getDistanceUnit,
+  toIsoDate,
+} from '@shared/utils/format.ts'
 import { getLocaleFirstDay, getWeeklyDistance } from '@/features/trips/model/trip-stats.ts'
 import { BarChart } from '@shared/components/ui/bar-chart'
 import { Card } from '@shared/components/ui/card'
@@ -25,18 +31,18 @@ export const TripMileageChart: FC<Props> = ({ trips }) => {
     key: week.start,
     label: formatShortDate(week.start),
     hint: `${formatShortDate(week.start)} – ${formatShortDate(week.end)}${index === weeks.length - 1 ? ' (this week)' : ''}`,
-    value: week.distance,
+    value: Math.round(convertDistance(week.distance)),
   }))
 
   return (
-    <Card title="Mileage by week" description={`Last ${WEEKS} weeks, km`}>
+    <Card title="Mileage by week" description={`Last ${WEEKS} weeks, ${getDistanceUnit()}`}>
       {hasData ? (
         <BarChart
           data={data}
           color="blue"
           activeKey={data[data.length - 1]?.key}
           compactCount={6}
-          formatValue={(value) => `${formatNumber(value)} km`}
+          formatValue={(value) => `${formatNumber(value)} ${getDistanceUnit()}`}
           formatTick={(value) => formatNumber(value)}
           aria-label="Mileage by week"
         />

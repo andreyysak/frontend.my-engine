@@ -1,4 +1,5 @@
-import type { Kpi, Trip } from '@shared/types'
+import type { DistanceUnit, Kpi, Trip } from '@shared/types'
+import { DISTANCE_UNIT_SHORT, toDistance } from '@shared/utils/units.ts'
 
 const DEFAULT_FIRST_DAY = 1
 
@@ -45,16 +46,22 @@ export const getTripStats = (trips: Trip[], today: string, firstDay = DEFAULT_FI
   }
 }
 
-export const getTripKpis = (trips: Trip[], today: string, firstDay?: number): Kpi[] => {
+export const getTripKpis = (
+  trips: Trip[],
+  today: string,
+  firstDay?: number,
+  distanceUnit: DistanceUnit = 'km',
+): Kpi[] => {
   const stats = getTripStats(trips, today, firstDay)
+  const unit = DISTANCE_UNIT_SHORT[distanceUnit]
 
   return [
     {
       id: 'trips-week',
       title: 'Driven this week',
       iconKey: 'road',
-      value: Math.round(stats.week),
-      unit: 'km',
+      value: Math.round(toDistance(stats.week, distanceUnit)),
+      unit,
       color: 'blue',
       change: 0,
       goodDirection: 'neutral',
@@ -63,8 +70,8 @@ export const getTripKpis = (trips: Trip[], today: string, firstDay?: number): Kp
       id: 'trips-month',
       title: 'Driven this month',
       iconKey: 'road',
-      value: Math.round(stats.month),
-      unit: 'km',
+      value: Math.round(toDistance(stats.month, distanceUnit)),
+      unit,
       color: 'cyan',
       change: 0,
       goodDirection: 'neutral',

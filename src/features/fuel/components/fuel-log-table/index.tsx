@@ -2,7 +2,15 @@ import './index.scss'
 import { useMemo } from 'react'
 import type { FC, ReactNode } from 'react'
 import { cx } from '@shared/utils/cx'
-import { formatCurrency, formatDate, formatNumber } from '@shared/utils/format.ts'
+import {
+  formatCurrency,
+  formatDate,
+  formatDistance,
+  formatMoney,
+  formatNumber,
+  formatPricePerVolume,
+  formatVolume,
+} from '@shared/utils/format.ts'
 import { getCarTitle } from '@/features/cars'
 import type { FuelRecord } from '@/features/fuel/queries/fuel.queries.ts'
 import { Badge } from '@shared/components/ui/badge'
@@ -13,14 +21,12 @@ import type { TableColumn } from '@shared/components/ui/table'
 import { FuelIcon } from '@shared/components/ui/icons.tsx'
 
 const getAmount = (record: FuelRecord) =>
-  record.kind === 'refuel'
-    ? `${formatNumber(record.liters, 2)} L`
-    : `${formatNumber(record.kwh, 2)} kWh`
+  record.kind === 'refuel' ? formatVolume(record.liters) : `${formatNumber(record.kwh, 2)} kWh`
 
 const getUnitPrice = (record: FuelRecord) =>
   record.kind === 'refuel'
-    ? `${formatNumber(record.pricePerLiter, 2)} ₴/L`
-    : `${formatNumber(record.pricePerKwh, 2)} ₴/kWh`
+    ? formatPricePerVolume(record.pricePerLiter)
+    : `${formatMoney(formatNumber(record.pricePerKwh, 2))}/kWh`
 
 interface Props {
   records: FuelRecord[]
@@ -74,7 +80,7 @@ export const FuelLogTable: FC<Props> = ({
         key: 'odometer',
         header: 'Odometer',
         align: 'right',
-        render: (row) => `${formatNumber(row.odometer)} km`,
+        render: (row) => formatDistance(row.odometer),
       },
       { key: 'station', header: 'Station', render: (row) => row.station ?? '—' },
     ],

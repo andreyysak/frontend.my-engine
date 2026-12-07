@@ -1,6 +1,7 @@
 import './index.scss'
 import { useMemo, useState } from 'react'
 import { toIsoDate } from '@shared/utils/format.ts'
+import { useSettingsStore } from '@shared/store/settings.store.ts'
 import { cx } from '@shared/utils/cx'
 import { AnalyticsKpi } from '@/features/analytics'
 import {
@@ -24,7 +25,8 @@ export const FuelPage = () => {
   const [isFormOpen, setFormOpen] = useState(false)
   const { data, isLoading, isError, isPlaceholderData } = useFuelRecords(filters.carId)
   const records = useMemo(() => filterByRange(data ?? [], filters.range), [data, filters.range])
-  const kpis = useMemo(() => getFuelKpis(records, toIsoDate()), [records])
+  const settings = useSettingsStore()
+  const kpis = useMemo(() => getFuelKpis(records, toIsoDate(), settings), [records, settings])
 
   return (
     <section className="fuel">

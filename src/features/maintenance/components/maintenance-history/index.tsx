@@ -3,7 +3,7 @@ import { useMemo } from 'react'
 import type { FC } from 'react'
 import { MAINTENANCE_TYPE_LABELS } from '@shared/types'
 import { cx } from '@shared/utils/cx'
-import { formatCurrency, formatDate, formatNumber } from '@shared/utils/format.ts'
+import { formatCurrency, formatDate, formatDistance } from '@shared/utils/format.ts'
 import { getCarTitle } from '@/features/cars'
 import type { MaintenanceRecord } from '@/features/maintenance/queries/maintenance.queries.ts'
 import { useMaintenanceHistory } from '@/features/maintenance/queries/maintenance.queries.ts'
@@ -54,7 +54,7 @@ export const MaintenanceHistory: FC<Props> = ({ carId }) => {
         key: 'odometer',
         header: 'Odometer',
         align: 'right',
-        render: (row) => `${formatNumber(row.odometer)} km`,
+        render: (row) => formatDistance(row.odometer),
       },
       {
         key: 'cost',

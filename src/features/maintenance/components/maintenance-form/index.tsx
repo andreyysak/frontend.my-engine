@@ -10,7 +10,7 @@ import {
   getNextServicePreview,
   resolveServiceInterval,
 } from '@/features/maintenance/model/maintenance-form.ts'
-import { formatDate, formatNumber } from '@shared/utils/format.ts'
+import { formatDate, formatDistance } from '@shared/utils/format.ts'
 import { CoreInput } from '@shared/components/ui/core-input'
 import { DatePicker } from '@shared/components/ui/date-picker'
 import { FormField } from '@shared/components/ui/form-field'
@@ -44,7 +44,7 @@ export const MaintenanceForm: FC<Props> = ({
   const interval = resolveServiceInterval(values, currentInterval)
   const preview = getNextServicePreview(values, interval)
   const previewParts = [
-    preview?.odometer !== undefined && `at ${formatNumber(preview.odometer)} km`,
+    preview?.odometer !== undefined && `at ${formatDistance(preview.odometer)}`,
     preview?.date && `by ${formatDate(preview.date)}`,
   ].filter(Boolean)
 

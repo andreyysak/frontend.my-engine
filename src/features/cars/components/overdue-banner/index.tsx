@@ -3,6 +3,7 @@ import type { FC } from 'react'
 import { Link } from 'react-router'
 import { MAINTENANCE_TYPE_LABELS } from '@shared/types'
 import { cx } from '@shared/utils/cx'
+import { useSettingsStore } from '@shared/store/settings.store.ts'
 import { useRemindersDue } from '@/features/cars/queries/cars.queries.ts'
 import type { CarReminderDue } from '@/features/cars/services/reminders-due.service.ts'
 import { AlertIcon, ChevronRightIcon } from '@shared/components/ui/icons.tsx'
@@ -21,9 +22,10 @@ interface Props {
 
 export const OverdueBanner: FC<Props> = ({ carId, className }) => {
   const { data } = useRemindersDue(carId)
+  const remindersEnabled = useSettingsStore((state) => state.remindersEnabled)
   const overdue = data?.filter((item) => item.status === 'overdue') ?? []
 
-  if (overdue.length === 0) return null
+  if (!remindersEnabled || overdue.length === 0) return null
 
   const carIds = new Set(overdue.map((item) => item.carId))
   const targetCar = carId !== 'all' ? carId : carIds.size === 1 ? overdue[0].carId : null

@@ -1,15 +1,19 @@
 import { useMemo } from 'react'
 import type { FC } from 'react'
 import { LIQUID_FUEL_LABELS } from '@shared/types'
-import { formatDate, formatNumber, formatShortDate } from '@shared/utils/format.ts'
+import {
+  convertPricePerVolume,
+  formatDate,
+  formatNumber,
+  formatShortDate,
+  getPricePerVolumeUnit,
+} from '@shared/utils/format.ts'
 import type { FuelRecord } from '@/features/fuel/queries/fuel.queries.ts'
 import { getPriceSeries } from '@/features/fuel/model/fuel-stats.ts'
 import { Card } from '@shared/components/ui/card'
 import { EmptyState } from '@shared/components/ui/empty-state'
 import { LineChart } from '@shared/components/ui/line-chart'
 import { CoinsIcon } from '@shared/components/ui/icons.tsx'
-
-const formatPrice = (value: number) => `${formatNumber(value, 2)} ₴/L`
 
 interface Props {
   records: FuelRecord[]
@@ -22,14 +26,16 @@ export const FuelPriceChart: FC<Props> = ({ records }) => {
     key: log.id,
     label: formatShortDate(log.date),
     hint: [formatDate(log.date), log.station].filter(Boolean).join(' · '),
-    value: log.pricePerLiter,
+    value: Math.round(convertPricePerVolume(log.pricePerLiter) * 100) / 100,
   }))
 
   return (
     <Card
       className="fuel-price-chart"
       title="Fuel price"
-      description={fuel ? `${LIQUID_FUEL_LABELS[fuel]}, ₴ per liter` : '₴ per liter'}
+      description={
+        fuel ? `${LIQUID_FUEL_LABELS[fuel]}, ${getPricePerVolumeUnit()}` : getPricePerVolumeUnit()
+      }
     >
       {data.length < 2 ? (
         <EmptyState
@@ -42,7 +48,7 @@ export const FuelPriceChart: FC<Props> = ({ records }) => {
         <LineChart
           data={data}
           color="purple"
-          formatValue={formatPrice}
+          formatValue={(value) => `${formatNumber(value, 2)} ${getPricePerVolumeUnit()}`}
           formatTick={(value) => formatNumber(value, 1)}
           aria-label="Fuel price by refuel"
         />

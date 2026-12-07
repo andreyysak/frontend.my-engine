@@ -2,7 +2,7 @@ import './index.scss'
 import { useMemo } from 'react'
 import type { FC } from 'react'
 import { cx } from '@shared/utils/cx'
-import { formatDate, formatDuration, formatNumber } from '@shared/utils/format.ts'
+import { formatDate, formatDistance, formatDuration } from '@shared/utils/format.ts'
 import { getCarTitle } from '@/features/cars'
 import type { TripRecord } from '@/features/trips/queries/trips.queries.ts'
 import { Card } from '@shared/components/ui/card'
@@ -54,7 +54,7 @@ export const TripLogTable: FC<Props> = ({
         key: 'distance',
         header: 'Distance',
         align: 'right',
-        render: (row) => `${formatNumber(row.distance)} km`,
+        render: (row) => formatDistance(row.distance),
       },
       {
         key: 'duration',

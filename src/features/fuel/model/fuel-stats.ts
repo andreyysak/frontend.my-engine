@@ -1,4 +1,13 @@
-import type { FuelLog, Kpi, RefuelLog } from '@shared/types'
+import type { AppSettings, FuelLog, Kpi, RefuelLog } from '@shared/types'
+import { DEFAULT_SETTINGS } from '@shared/types'
+import {
+  CURRENCY_SYMBOLS,
+  isMpg,
+  VOLUME_UNIT_SHORT,
+  getConsumptionUnit,
+  toConsumption,
+  toPricePerVolume,
+} from '@shared/utils/units.ts'
 
 const round = (value: number, digits: number) => {
   const factor = 10 ** digits
@@ -71,7 +80,15 @@ export const getAveragePricePerLiter = (logs: FuelLog[]) => {
   return cost / liters
 }
 
-export const getFuelKpis = (logs: FuelLog[], today: string): Kpi[] => {
+const isMpgUnits = (units: Pick<AppSettings, 'distanceUnit' | 'volumeUnit'>) =>
+  isMpg(units.distanceUnit, units.volumeUnit)
+
+export const getFuelKpis = (
+  logs: FuelLog[],
+  today: string,
+  units: Pick<AppSettings, 'distanceUnit' | 'volumeUnit' | 'currency'> = DEFAULT_SETTINGS,
+): Kpi[] => {
+  const symbol = CURRENCY_SYMBOLS[units.currency]
   const consumption = getAverageConsumption(logs)
   const price = getAveragePricePerLiter(logs)
 
@@ -82,18 +99,18 @@ export const getFuelKpis = (logs: FuelLog[], today: string): Kpi[] => {
           id: 'fuel-consumption',
           title: 'Average consumption',
           iconKey: 'gauge',
-          value: round(consumption, 1),
-          unit: 'L/100 km',
+          value: round(toConsumption(consumption, units.distanceUnit, units.volumeUnit), 1),
+          unit: getConsumptionUnit(units.distanceUnit, units.volumeUnit),
           color: 'green',
           change: 0,
-          goodDirection: 'down',
+          goodDirection: isMpgUnits(units) ? 'up' : 'down',
         },
     {
       id: 'fuel-month-cost',
       title: 'Spent on fuel this month',
       iconKey: 'wallet',
       value: round(getMonthCost(logs, today), 0),
-      unit: '₴',
+      unit: symbol,
       color: 'orange',
       change: 0,
       goodDirection: 'down',
@@ -102,10 +119,10 @@ export const getFuelKpis = (logs: FuelLog[], today: string): Kpi[] => {
       ? null
       : {
           id: 'fuel-price',
-          title: 'Average price per liter',
+          title: `Average price per ${units.volumeUnit === 'gal' ? 'gallon' : 'liter'}`,
           iconKey: 'coins',
-          value: round(price, 2),
-          unit: '₴/L',
+          value: round(toPricePerVolume(price, units.volumeUnit), 2),
+          unit: `${symbol}/${VOLUME_UNIT_SHORT[units.volumeUnit]}`,
           color: 'purple',
           change: 0,
           goodDirection: 'down',

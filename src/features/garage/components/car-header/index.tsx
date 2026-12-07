@@ -1,4 +1,5 @@
 import './index.scss'
+import { formatDistance } from '@shared/utils/format.ts'
 import { useMemo } from 'react'
 import type { FC } from 'react'
 import { Link } from 'react-router'
@@ -62,7 +63,7 @@ export const CarHeader: FC<Props> = ({ car, onEdit, onDelete }) => {
         <PageHeader
           className="car-header__page-header"
           title={getCarTitle(car)}
-          description={`${CAR_TYPE_LABELS[car.type]} · ${car.mileage.toLocaleString('uk-UA')} km`}
+          description={`${CAR_TYPE_LABELS[car.type]} · ${formatDistance(car.mileage)}`}
           actions={<Dropdown items={actions} triggerLabel="Car actions" />}
         />
       </div>

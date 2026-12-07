@@ -20,6 +20,14 @@
     color: color('text');
   }
 
+  &__currency {
+    width: 200px;
+
+    @include down('sm') {
+      width: 150px;
+    }
+  }
+
   &__hint {
     font-size: fs('sm');
     color: color('text-hint');

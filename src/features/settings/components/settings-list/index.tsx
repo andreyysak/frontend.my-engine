@@ -1,8 +1,11 @@
 import './index.scss'
 import type { FC } from 'react'
+import type { Currency, DistanceUnit, VolumeUnit } from '@shared/types'
 import { CURRENCY_LABELS, DISTANCE_UNIT_LABELS, VOLUME_UNIT_LABELS } from '@shared/types'
 import { useSettingsStore } from '@shared/store/settings.store.ts'
 import { Avatar } from '@shared/components/ui/avatar'
+import { SegmentedControl } from '@shared/components/ui/segmented-control'
+import { Select } from '@shared/components/ui/select'
 import { ListGroup, ListItem } from '@shared/components/ui/list-item'
 import { Switch } from '@shared/components/ui/switch'
 import {
@@ -15,6 +18,21 @@ import {
   RoadIcon,
   UserIcon,
 } from '@shared/components/ui/icons.tsx'
+
+const DISTANCE_OPTIONS = (Object.keys(DISTANCE_UNIT_LABELS) as DistanceUnit[]).map((value) => ({
+  value,
+  label: value === 'km' ? 'km' : 'mi',
+}))
+
+const VOLUME_OPTIONS = (Object.keys(VOLUME_UNIT_LABELS) as VolumeUnit[]).map((value) => ({
+  value,
+  label: value === 'l' ? 'L' : 'gal',
+}))
+
+const CURRENCY_OPTIONS = (Object.keys(CURRENCY_LABELS) as Currency[]).map((value) => ({
+  value,
+  label: CURRENCY_LABELS[value],
+}))
 
 const PROFILE_NAME = 'Andriy Sak'
 const APP_VERSION = '0.0.0'
@@ -63,19 +81,46 @@ export const SettingsList: FC = () => {
           icon={<RoadIcon />}
           iconColor="green"
           title="Distance"
-          value={DISTANCE_UNIT_LABELS[settings.distanceUnit]}
+          description={DISTANCE_UNIT_LABELS[settings.distanceUnit]}
+          trailing={
+            <SegmentedControl
+              size="sm"
+              options={DISTANCE_OPTIONS}
+              value={settings.distanceUnit}
+              onChange={(distanceUnit) => settings.update({ distanceUnit })}
+              aria-label="Distance unit"
+            />
+          }
         />
         <ListItem
           icon={<FuelIcon />}
           iconColor="cyan"
           title="Fuel volume"
-          value={VOLUME_UNIT_LABELS[settings.volumeUnit]}
+          description={VOLUME_UNIT_LABELS[settings.volumeUnit]}
+          trailing={
+            <SegmentedControl
+              size="sm"
+              options={VOLUME_OPTIONS}
+              value={settings.volumeUnit}
+              onChange={(volumeUnit) => settings.update({ volumeUnit })}
+              aria-label="Fuel volume unit"
+            />
+          }
         />
         <ListItem
           icon={<CoinsIcon />}
           iconColor="purple"
           title="Currency"
-          value={CURRENCY_LABELS[settings.currency]}
+          trailing={
+            <Select
+              className="settings-list__currency"
+              size="sm"
+              options={CURRENCY_OPTIONS}
+              value={settings.currency}
+              onChange={(currency) => settings.update({ currency: currency as Currency })}
+              aria-label="Currency"
+            />
+          }
         />
       </ListGroup>
 

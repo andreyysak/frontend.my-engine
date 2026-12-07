@@ -1,4 +1,5 @@
 import './index.scss'
+import { formatDistance } from '@shared/utils/format.ts'
 import type { FC, ReactNode } from 'react'
 import type { Car } from '@shared/types'
 import {
@@ -33,7 +34,7 @@ const getRows = (car: Car): SpecRow[] => {
   const rows: SpecRow[] = [
     { key: 'type', title: 'Type', value: CAR_TYPE_LABELS[car.type] },
     { key: 'year', title: 'Year', value: car.year },
-    { key: 'mileage', title: 'Mileage', value: formatValue(car.mileage, 'km') },
+    { key: 'mileage', title: 'Mileage', value: formatDistance(car.mileage) },
     { key: 'powertrain', title: 'Powertrain', value: POWERTRAIN_LABELS[powertrain] },
   ]
 
@@ -54,7 +55,11 @@ const getRows = (car: Car): SpecRow[] => {
         title: 'Battery capacity',
         value: formatValue(car.battery?.capacity, 'kWh', 1),
       },
-      { key: 'range', title: 'Electric range', value: formatValue(car.battery?.range, 'km') },
+      {
+        key: 'range',
+        title: 'Electric range',
+        value: car.battery?.range === undefined ? EMPTY : formatDistance(car.battery.range),
+      },
     )
   }
 

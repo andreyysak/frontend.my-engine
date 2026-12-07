@@ -4,6 +4,7 @@ import { MAINTENANCE_TYPE_LABELS } from '@shared/types'
 import type { CarReminderDue } from '@/features/cars/services/reminders-due.service.ts'
 import { getCarTitle } from '@/features/cars/utils/get-car-title.ts'
 import { cx } from '@shared/utils/cx'
+import { formatDistance } from '@shared/utils/format.ts'
 import { REMINDER_STATUS_LABELS, REMINDER_STATUS_VARIANT } from '@shared/utils/reminder-due.ts'
 import { Badge } from '@shared/components/ui/badge'
 import { ProgressBar } from '@shared/components/ui/progress-bar'
@@ -16,8 +17,8 @@ const formatRemaining = ({ remainingDistance, remainingDays }: CarReminderDue) =
   if (remainingDistance !== undefined) {
     parts.push(
       remainingDistance > 0
-        ? `${formatNumber(remainingDistance)} km left`
-        : `${formatNumber(remainingDistance)} km overdue`,
+        ? `${formatDistance(remainingDistance)} left`
+        : `${formatDistance(Math.abs(remainingDistance))} overdue`,
     )
   }
 

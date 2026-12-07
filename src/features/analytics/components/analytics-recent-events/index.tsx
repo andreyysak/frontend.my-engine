@@ -8,7 +8,13 @@ import { useRecentEvents } from '@/features/analytics/queries/analytics.queries.
 import type { RecentEvent } from '@/features/analytics/services/analytics.services.ts'
 import { RECENT_EVENTS_LIMIT } from '@/features/analytics/services/analytics.services.ts'
 import { useAnalyticsStore } from '@/features/analytics/store/analytics.store.ts'
-import { formatCurrency, formatShortDate } from '@shared/utils/format.ts'
+import {
+  formatCurrency,
+  formatDistance,
+  formatNumber,
+  formatShortDate,
+  formatVolume,
+} from '@shared/utils/format.ts'
 import { Card } from '@shared/components/ui/card'
 import { EmptyState } from '@shared/components/ui/empty-state'
 import { ListItem } from '@shared/components/ui/list-item'
@@ -24,13 +30,11 @@ interface EventView {
   description: string
 }
 
-const formatNumber = (value: number) => value.toLocaleString('uk-UA')
-
 const getEventView = (event: RecentEvent): EventView => {
   if (event.kind === 'fuel') {
     const { data } = event
     const amount =
-      data.kind === 'refuel' ? `${formatNumber(data.liters)} L` : `${formatNumber(data.kwh)} kWh`
+      data.kind === 'refuel' ? formatVolume(data.liters, 1) : `${formatNumber(data.kwh, 1)} kWh`
 
     return {
       icon: <FuelIcon />,
@@ -47,7 +51,7 @@ const getEventView = (event: RecentEvent): EventView => {
       icon: <RoadIcon />,
       color: 'cyan',
       title: `${data.from} → ${data.to}`,
-      description: `${formatNumber(data.distance)} km`,
+      description: formatDistance(data.distance),
     }
   }
 
