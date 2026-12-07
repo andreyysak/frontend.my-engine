@@ -1,0 +1,14 @@
+.fuel-log-table {
+  transition: opacity $transition-base;
+
+  &--stale {
+    opacity: 0.5;
+  }
+
+  &__amount {
+    display: inline-flex;
+    align-items: center;
+    gap: space('2');
+    white-space: nowrap;
+  }
+}

@@ -12,6 +12,7 @@ interface FuelLogBase {
   date: string
   odometer: number
   totalCost: number
+  station?: string
 }
 
 export interface RefuelLog extends FuelLogBase {

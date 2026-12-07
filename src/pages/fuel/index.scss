@@ -1,2 +1,10 @@
 .fuel {
+  @include flex($direction: column, $gap: space('4'));
+  min-width: 0;
+
+  &__error {
+    margin: 0;
+    font-size: fs('sm');
+    color: color('danger');
+  }
 }
