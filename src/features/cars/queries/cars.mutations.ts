@@ -37,6 +37,8 @@ export const useDeleteCar = () => {
 
   return useMutation({
     mutationFn: (id: string) => deleteCar(id),
-    onSuccess: invalidate,
+    onSuccess: () => {
+      void invalidate()
+    },
   })
 }

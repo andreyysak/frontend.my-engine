@@ -8,6 +8,12 @@ $car-card-colors: 'blue', 'green', 'orange', 'cyan', 'red', 'gray', 'purple', 'i
   text-decoration: none;
   border-radius: radius('lg');
 
+  @media (hover: hover) {
+    &:hover {
+      text-decoration: none;
+    }
+  }
+
   &__card {
     height: 100%;
   }

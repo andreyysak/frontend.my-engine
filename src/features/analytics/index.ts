@@ -4,3 +4,4 @@ export { AnalyticsMaintenanceReminder } from './components/analytics-maintenance
 export { AnalyticsExpensesChart } from './components/analytics-expenses-chart/index.tsx'
 export { AnalyticsExpensesBreakdown } from './components/analytics-expenses-breakdown/index.tsx'
 export { AnalyticsRecentEvents } from './components/analytics-recent-events/index.tsx'
+export { useAnalyticsStore } from './store/analytics.store.ts'
