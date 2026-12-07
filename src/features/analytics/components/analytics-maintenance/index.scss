@@ -1,0 +1,44 @@
+.analytics-maintenance {
+  @include flex($direction: column, $gap: space('2'));
+  min-width: 0;
+  padding: space('3') 0;
+
+  & + & {
+    border-top: 1px solid color('divider');
+  }
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+
+  &__header {
+    @include flex($justify: space-between, $align: flex-start, $gap: space('3'));
+  }
+
+  &__heading {
+    @include flex($direction: column, $gap: 2px);
+    min-width: 0;
+  }
+
+  &__title {
+    @include truncate;
+    font-size: fs('sm');
+    font-weight: fw('medium');
+    color: color('text');
+  }
+
+  &__car,
+  &__remaining {
+    @include truncate;
+    font-size: fs('xs');
+    color: color('text-hint');
+  }
+
+  &__remaining {
+    font-variant-numeric: tabular-nums;
+  }
+}

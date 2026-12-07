@@ -20,4 +20,5 @@ export interface ReminderDue {
   nextDueDate?: string
   remainingDistance?: number
   remainingDays?: number
+  progress: number
 }

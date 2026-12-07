@@ -43,6 +43,8 @@ No test script exists yet.
 
 Planned test levels: **unit, integration, ui, e2e** (no runner chosen or installed yet). Test files are committed; test outputs (`coverage`, `test-results`, `playwright-report`, `blob-report`, `.vitest`, screenshot actual/diff) are gitignored.
 
+Commits and PR descriptions must not carry any Claude attribution: no `Co-Authored-By: Claude ...` trailer, no "Generated with Claude Code" line. Commit messages follow the existing style (`feat: ...`, `fix: ...`, `chore: ...`, `refactor: ...`).
+
 Environment files `.env`, `.env.*` (dev/stage/prod) are gitignored; only `.env.example` is committed. Keep `.env.example` in sync when adding variables.
 
 ## Stack / config notes
@@ -78,9 +80,10 @@ Other UI kit components in `ui/`: `IconButton`, `Textarea`, `FormField` (render-
 
 - `src/mocks` holds the mock data, one folder per entity (`car`, `fuel`, `trip`, `maintenance`, `reminder`), re-exported from `src/mocks/index.ts` (`cars`, `fuels`, `trips`, `maintenances`, `reminders`). All mock data is in English for now.
 - `src/shared/api` is the data access layer, one folder per entity, re-exported from `src/shared/api/index.ts`. Components call only these functions and never import `@/mocks` directly, so swapping in Firestore only replaces this layer.
-- Read functions: `getCars()`, `getCarById(id)` (returns `null` when not found), `getFuelLogs(carId)`, `getTrips(carId)`, `getMaintenance(carId)`. Reminders have no read function yet.
+- Read functions: `getCars()`, `getCarById(id)` (returns `null` when not found), `getFuelLogs(carId)`, `getTrips(carId)`, `getMaintenance(carId)`, `getReminders(carId?)` (all reminders when `carId` is omitted).
 - Every function is async and awaits `delay()` from `src/shared/utils/delay.ts` (random 300-800 ms) so loading states are visible.
-- Reminder status (`ok` / `soon` / `overdue`) is not stored in mocks: it is derived from the latest `Maintenance` per type, the reminder `interval` / `notifyBefore` and the car `mileage`.
+- Reminder status (`ok` / `soon` / `overdue`) is not stored in mocks: it is derived from the latest `Maintenance` per type, the reminder `interval` / `notifyBefore` and the car `mileage` by `getReminderDue()` in `src/shared/utils/reminder-due.ts` (also `compareReminderDue` for sorting overdue first then by `progress`, and `REMINDER_STATUS_VARIANT` / `REMINDER_STATUS_LABELS`). `ReminderDue.progress` is the share of the interval used (max of distance and time). Maintenance type display names are `MAINTENANCE_TYPE_LABELS` in `@shared/types`.
+- The analytics page shows the upcoming maintenance block (`AnalyticsMaintenanceReminder`, at most 4 items for the selected car or all cars) via `getUpcomingMaintenance()` in `features/analytics/services`, query key `upcomingMaintenanceKeys`.
 
 ## Styling / design system
 

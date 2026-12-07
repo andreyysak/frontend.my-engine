@@ -1,0 +1,38 @@
+.analytics-maintenance-reminder {
+  transition: opacity $transition-base;
+
+  &--stale {
+    opacity: 0.5;
+  }
+
+  &__link {
+    @include focus-ring;
+    font-size: fs('sm');
+    font-weight: fw('medium');
+    color: color('accent-text');
+    text-decoration: none;
+    border-radius: radius('xs');
+
+    @media (hover: hover) {
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__loading {
+    @include flex($direction: column, $gap: space('4'));
+  }
+
+  &__error {
+    margin: 0;
+    font-size: fs('sm');
+    color: color('danger');
+  }
+}
