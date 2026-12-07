@@ -22,20 +22,4 @@
       grid-column: 1 / -1;
     }
   }
-
-  &__total {
-    @include flex($justify: space-between, $align: center);
-    margin: 0;
-    padding: space('3') space('4');
-    font-size: fs('sm');
-    color: color('text-hint');
-    background: color('bg-elevated');
-    border-radius: radius('md');
-
-    strong {
-      font-size: fs('lg');
-      font-weight: fw('semibold');
-      color: color('text');
-    }
-  }
 }

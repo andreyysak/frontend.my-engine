@@ -2,11 +2,10 @@ import './index.scss'
 import type { FC, FormEvent } from 'react'
 import type { Car, FuelLogKind, LiquidFuel } from '@shared/types'
 import { FUEL_LOG_KIND_LABELS, LIQUID_FUEL_LABELS } from '@shared/types'
-import { formatCurrency } from '@shared/utils/format.ts'
 import { CarSelect } from '@/features/cars'
 import type { FuelFormState } from '@/features/fuel/hooks/use-fuel-form.ts'
 import type { FuelFormValues } from '@/features/fuel/model/fuel-form.ts'
-import { getFuels, getLogKinds, getTotal } from '@/features/fuel/model/fuel-form.ts'
+import { getFuels, getLogKinds } from '@/features/fuel/model/fuel-form.ts'
 import { Checkbox } from '@shared/components/ui/checkbox'
 import { CoreInput } from '@shared/components/ui/core-input'
 import { DatePicker } from '@shared/components/ui/date-picker'
@@ -30,7 +29,6 @@ export const FuelForm: FC<Props> = ({ id, form, cars, today, onSubmit, disabled 
   const fuels = getFuels(car)
   const isRefuel = values.kind === 'refuel'
   const unit = isRefuel ? 'L' : 'kWh'
-  const total = getTotal(values)
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -124,6 +122,25 @@ export const FuelForm: FC<Props> = ({ id, form, cars, today, onSubmit, disabled 
             />
           )}
         </FormField>
+        <FormField
+          className="fuel-form__field fuel-form__field--wide"
+          label="Total"
+          error={errors.total}
+          hint="Calculated from the amount and price, or enter it to get the price"
+        >
+          {(control) => (
+            <CoreInput
+              {...control}
+              type="number"
+              inputMode="decimal"
+              min={0}
+              step="0.01"
+              suffix="₴"
+              value={values.total}
+              onChange={(event) => setField('total', event.target.value)}
+            />
+          )}
+        </FormField>
         <FormField className="fuel-form__field" label="Odometer" required error={errors.odometer}>
           {(control) => (
             <CoreInput
@@ -158,10 +175,6 @@ export const FuelForm: FC<Props> = ({ id, form, cars, today, onSubmit, disabled 
           />
         )}
       </fieldset>
-      <p className="fuel-form__total" aria-live="polite">
-        <span>Total</span>
-        <strong>{total === null ? '—' : formatCurrency(total)}</strong>
-      </p>
     </form>
   )
 }

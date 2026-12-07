@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useCallback, useId, useState } from 'react'
 import type { FC } from 'react'
 import { FUEL_LOG_KIND_LABELS } from '@shared/types'
 import { toIsoDate } from '@shared/utils/format.ts'
@@ -8,6 +8,7 @@ import { useFuelForm } from '@/features/fuel/hooks/use-fuel-form.ts'
 import type { FuelFormValues } from '@/features/fuel/model/fuel-form.ts'
 import { createFuelForm, toFuelLogPayload } from '@/features/fuel/model/fuel-form.ts'
 import { useAddFuelLog } from '@/features/fuel/queries/fuel.mutations.ts'
+import { useFuelRecords } from '@/features/fuel/queries/fuel.queries.ts'
 import { CoreButton } from '@shared/components/ui/core-button'
 import { Modal } from '@shared/components/ui/modal'
 import { useToast } from '@shared/components/ui/toast/toast-context.ts'
@@ -23,13 +24,29 @@ const FuelFormModalContent: FC<Omit<Props, 'open'>> = ({ onClose, carId }) => {
   const toast = useToast()
   const [today] = useState(() => toIsoDate())
   const { data: cars = [] } = useCars()
+  const { data: records } = useFuelRecords('all')
   const { mutate, isPending } = useAddFuelLog()
 
-  const form = useFuelForm(() =>
-    createFuelForm(
+  const resolveContext = useCallback(
+    (values: FuelFormValues) => ({
       today,
-      cars.find((car) => car.id === carId) ?? (cars.length === 1 ? cars[0] : undefined),
-    ),
+      minOdometer: Math.max(
+        0,
+        ...(records ?? [])
+          .filter((record) => record.carId === values.carId && record.date <= values.date)
+          .map((record) => record.odometer),
+      ),
+    }),
+    [records, today],
+  )
+
+  const form = useFuelForm(
+    () =>
+      createFuelForm(
+        today,
+        cars.find((car) => car.id === carId) ?? (cars.length === 1 ? cars[0] : undefined),
+      ),
+    resolveContext,
   )
 
   const handleSubmit = (values: FuelFormValues) => {

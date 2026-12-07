@@ -1,26 +1,34 @@
 import { useCallback, useMemo, useState } from 'react'
 import type { Car } from '@shared/types'
 import type {
+  FuelFormContext,
   FuelFormErrors,
   FuelFormField,
   FuelFormValues,
 } from '@/features/fuel/model/fuel-form.ts'
-import { applyCar, validateFuelForm } from '@/features/fuel/model/fuel-form.ts'
+import {
+  applyCar,
+  applyFuelFieldChange,
+  validateFuelForm,
+} from '@/features/fuel/model/fuel-form.ts'
 
 const NO_ERRORS: FuelFormErrors = {}
 
-export const useFuelForm = (initial: () => FuelFormValues) => {
+export const useFuelForm = (
+  initial: () => FuelFormValues,
+  resolveContext: (values: FuelFormValues) => FuelFormContext,
+) => {
   const [values, setValues] = useState(initial)
   const [submitted, setSubmitted] = useState(false)
 
   const errors = useMemo(
-    () => (submitted ? validateFuelForm(values) : NO_ERRORS),
-    [submitted, values],
+    () => (submitted ? validateFuelForm(values, resolveContext(values)) : NO_ERRORS),
+    [submitted, values, resolveContext],
   )
 
   const setField = useCallback(
     <K extends FuelFormField>(field: K, value: FuelFormValues[K]) =>
-      setValues((prev) => ({ ...prev, [field]: value })),
+      setValues((prev) => applyFuelFieldChange(prev, field, value)),
     [],
   )
 
@@ -29,9 +37,10 @@ export const useFuelForm = (initial: () => FuelFormValues) => {
   const submit = useCallback(
     (onValid: (values: FuelFormValues) => void) => {
       setSubmitted(true)
-      if (Object.keys(validateFuelForm(values)).length === 0) onValid(values)
+      const found = validateFuelForm(values, resolveContext(values))
+      if (Object.keys(found).length === 0) onValid(values)
     },
-    [values],
+    [values, resolveContext],
   )
 
   return { values, errors, setField, setCar, submit }
