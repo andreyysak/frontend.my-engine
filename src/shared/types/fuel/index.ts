@@ -51,3 +51,14 @@ export const POWERTRAIN_FUELS: Record<PowertrainType, LiquidFuel[]> = {
   electric: [],
   phev: ['gasoline'],
 }
+
+export const LIQUID_FUEL_LABELS: Record<LiquidFuel, string> = {
+  gasoline: 'Gasoline',
+  diesel: 'Diesel',
+  lpg: 'LPG',
+}
+
+export const FUEL_LOG_KIND_LABELS: Record<FuelLogKind, string> = {
+  refuel: 'Refuel',
+  charge: 'Charge',
+}

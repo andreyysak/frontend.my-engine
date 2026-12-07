@@ -1,7 +1,8 @@
 import './index.scss'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import {
   FuelFilters,
+  FuelFormModal,
   FuelLogTable,
   filterByRange,
   useFuelFilters,
@@ -10,16 +11,25 @@ import {
 import { CoreButton } from '@shared/components/ui/core-button'
 import { EmptyState } from '@shared/components/ui/empty-state'
 import { PageHeader } from '@shared/components/ui/page-header'
-import { SearchIcon } from '@shared/components/ui/icons.tsx'
+import { PlusIcon, SearchIcon } from '@shared/components/ui/icons.tsx'
 
 export const FuelPage = () => {
   const filters = useFuelFilters()
+  const [isFormOpen, setFormOpen] = useState(false)
   const { data, isLoading, isError, isPlaceholderData } = useFuelRecords(filters.carId)
   const records = useMemo(() => filterByRange(data ?? [], filters.range), [data, filters.range])
 
   return (
     <section className="fuel">
-      <PageHeader title="Fuel" description="Refuels, charging and consumption" />
+      <PageHeader
+        title="Fuel"
+        description="Refuels, charging and consumption"
+        actions={
+          <CoreButton icon={<PlusIcon />} onClick={() => setFormOpen(true)}>
+            Add refuel
+          </CoreButton>
+        }
+      />
       <FuelFilters filters={filters} />
       {isError ? (
         <p className="fuel__error">Failed to load the fuel log</p>
@@ -46,6 +56,11 @@ export const FuelPage = () => {
           }
         />
       )}
+      <FuelFormModal
+        open={isFormOpen}
+        onClose={() => setFormOpen(false)}
+        carId={filters.carId === 'all' ? undefined : filters.carId}
+      />
     </section>
   )
 }
